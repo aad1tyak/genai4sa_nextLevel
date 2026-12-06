@@ -1,0 +1,703 @@
+flowchart LR
+  subgraph L3["C4 Level 3: Python Modules"]
+    l3_core_catalog_crawler_catalog_crawler_core["core/catalog-crawler/catalog-crawler-core"]
+    l3_core_common_cel_core["core/common/cel-core"]
+    l3_core_common_connector_core["core/common/connector-core"]
+    l3_core_common_document_cache_core["core/common/document-cache-core"]
+    l3_core_common_junit["core/common/junit"]
+    l3_core_common_lib_core_lib["core/common/lib/core-lib"]
+    l3_core_common_participant_context_config_core["core/common/participant-context-config-core"]
+    l3_core_common_participant_context_connector_classic_core["core/common/participant-context-connector-classic-core"]
+    l3_core_common_participant_context_connector_core["core/common/participant-context-connector-core"]
+    l3_core_common_participant_context_core["core/common/participant-context-core"]
+    l3_core_common_runtime_core["core/common/runtime-core"]
+    l3_core_common_schema_validation_core["core/common/schema-validation-core"]
+    l3_core_common_security_core["core/common/security-core"]
+    l3_core_common_task_core["core/common/task-core"]
+    l3_core_common_token_core["core/common/token-core"]
+    l3_core_control_plane_control_plane_aggregate_services["core/control-plane/control-plane-aggregate-services"]
+    l3_core_control_plane_control_plane_catalog["core/control-plane/control-plane-catalog"]
+    l3_core_control_plane_control_plane_contract["core/control-plane/control-plane-contract"]
+    l3_core_control_plane_control_plane_contract_manager["core/control-plane/control-plane-contract-manager"]
+    l3_core_control_plane_control_plane_contract_task_executor["core/control-plane/control-plane-contract-task-executor"]
+    l3_core_control_plane_control_plane_core["core/control-plane/control-plane-core"]
+    l3_core_control_plane_control_plane_transfer["core/control-plane/control-plane-transfer"]
+    l3_core_control_plane_control_plane_transfer_manager["core/control-plane/control-plane-transfer-manager"]
+    l3_core_control_plane_control_plane_transfer_task_executor["core/control-plane/control-plane-transfer-task-executor"]
+    l3_core_control_plane_control_plane_transform["core/control-plane/control-plane-transform"]
+    l3_core_control_plane_lib_control_plane_lib["core/control-plane/lib/control-plane-lib"]
+    l3_core_control_plane_partner_cel["core/control-plane/partner-cel"]
+    l3_core_policy_monitor_policy_monitor_core["core/policy-monitor/policy-monitor-core"]
+    l3_data_protocols_data_plane_signaling_data_plane_signaling_core["data-protocols/data-plane-signaling/data-plane-signaling-core"]
+    l3_data_protocols_data_plane_signaling_data_plane_signaling_oauth2["data-protocols/data-plane-signaling/data-plane-signaling-oauth2"]
+    l3_data_protocols_data_plane_signaling_data_plane_signaling_oauth2_token_exchange["data-protocols/data-plane-signaling/data-plane-signaling-oauth2-token-exchange"]
+    l3_data_protocols_data_plane_signaling_data_plane_signaling_spi["data-protocols/data-plane-signaling/data-plane-signaling-spi"]
+    l3_data_protocols_dsp_dsp_2025_dsp_catalog_2025_dsp_catalog_http_api_2025["data-protocols/dsp/dsp-2025/dsp-catalog-2025/dsp-catalog-http-api-2025"]
+    l3_data_protocols_dsp_dsp_2025_dsp_catalog_2025_dsp_catalog_transform_2025["data-protocols/dsp/dsp-2025/dsp-catalog-2025/dsp-catalog-transform-2025"]
+    l3_data_protocols_dsp_dsp_2025_dsp_http_api_configuration_2025["data-protocols/dsp/dsp-2025/dsp-http-api-configuration-2025"]
+    l3_data_protocols_dsp_dsp_2025_dsp_negotiation_2025_dsp_negotiation_http_api_2025["data-protocols/dsp/dsp-2025/dsp-negotiation-2025/dsp-negotiation-http-api-2025"]
+    l3_data_protocols_dsp_dsp_2025_dsp_negotiation_2025_dsp_negotiation_transform_2025["data-protocols/dsp/dsp-2025/dsp-negotiation-2025/dsp-negotiation-transform-2025"]
+    l3_data_protocols_dsp_dsp_2025_dsp_spi_2025["data-protocols/dsp/dsp-2025/dsp-spi-2025"]
+    l3_data_protocols_dsp_dsp_2025_dsp_transfer_process_2025_dsp_transfer_process_http_api_2025["data-protocols/dsp/dsp-2025/dsp-transfer-process-2025/dsp-transfer-process-http-api-2025"]
+    l3_data_protocols_dsp_dsp_2025_dsp_transfer_process_2025_dsp_transfer_process_transform_2025["data-protocols/dsp/dsp-2025/dsp-transfer-process-2025/dsp-transfer-process-transform-2025"]
+    l3_data_protocols_dsp_dsp_core_dsp_catalog_http_dispatcher["data-protocols/dsp/dsp-core/dsp-catalog-http-dispatcher"]
+    l3_data_protocols_dsp_dsp_core_dsp_http_api_base_configuration["data-protocols/dsp/dsp-core/dsp-http-api-base-configuration"]
+    l3_data_protocols_dsp_dsp_core_dsp_http_core["data-protocols/dsp/dsp-core/dsp-http-core"]
+    l3_data_protocols_dsp_dsp_core_dsp_negotiation_http_dispatcher["data-protocols/dsp/dsp-core/dsp-negotiation-http-dispatcher"]
+    l3_data_protocols_dsp_dsp_core_dsp_transfer_process_http_dispatcher["data-protocols/dsp/dsp-core/dsp-transfer-process-http-dispatcher"]
+    l3_data_protocols_dsp_dsp_http_spi["data-protocols/dsp/dsp-http-spi"]
+    l3_data_protocols_dsp_dsp_lib["data-protocols/dsp/dsp-lib"]
+    l3_data_protocols_dsp_dsp_spi["data-protocols/dsp/dsp-spi"]
+    l3_data_protocols_dsp_dsp_version_dsp_version_http_api["data-protocols/dsp/dsp-version/dsp-version-http-api"]
+    l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_catalog_http_api_2025_virtual["data-protocols/dsp/dsp-virtual/dsp-2025-virtual/dsp-catalog-http-api-2025-virtual"]
+    l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_http_api_configuration_2025_virtual["data-protocols/dsp/dsp-virtual/dsp-2025-virtual/dsp-http-api-configuration-2025-virtual"]
+    l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_negotiation_http_api_2025_virtual["data-protocols/dsp/dsp-virtual/dsp-2025-virtual/dsp-negotiation-http-api-2025-virtual"]
+    l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_transfer_process_http_api_2025_virtual["data-protocols/dsp/dsp-virtual/dsp-2025-virtual/dsp-transfer-process-http-api-2025-virtual"]
+    l3_data_protocols_dsp_dsp_virtual_dsp_http_core_virtual["data-protocols/dsp/dsp-virtual/dsp-http-core-virtual"]
+    l3_data_protocols_dsp_dsp_virtual_dsp_http_virtual_spi["data-protocols/dsp/dsp-virtual/dsp-http-virtual-spi"]
+    l3_data_protocols_dsp_dsp_virtual_dsp_metadata_http_api_virtual["data-protocols/dsp/dsp-virtual/dsp-metadata-http-api-virtual"]
+    l3_extensions_common_api_api_core["extensions/common/api/api-core"]
+    l3_extensions_common_api_api_observability["extensions/common/api/api-observability"]
+    l3_extensions_common_api_document_cache_api["extensions/common/api/document-cache-api"]
+    l3_extensions_common_api_management_api_authorization["extensions/common/api/management-api-authorization"]
+    l3_extensions_common_api_management_api_configuration["extensions/common/api/management-api-configuration"]
+    l3_extensions_common_api_management_api_oauth2_authentication["extensions/common/api/management-api-oauth2-authentication"]
+    l3_extensions_common_api_management_api_schema_validator["extensions/common/api/management-api-schema-validator"]
+    l3_extensions_common_api_schema_validation_api["extensions/common/api/schema-validation-api"]
+    l3_extensions_common_api_version_api["extensions/common/api/version-api"]
+    l3_extensions_common_auth_auth_configuration["extensions/common/auth/auth-configuration"]
+    l3_extensions_common_auth_auth_delegated["extensions/common/auth/auth-delegated"]
+    l3_extensions_common_auth_auth_tokenbased["extensions/common/auth/auth-tokenbased"]
+    l3_extensions_common_configuration_configuration_filesystem["extensions/common/configuration/configuration-filesystem"]
+    l3_extensions_common_console_monitor["extensions/common/console-monitor"]
+    l3_extensions_common_crypto_jwt_verifiable_credentials["extensions/common/crypto/jwt-verifiable-credentials"]
+    l3_extensions_common_crypto_ldp_verifiable_credentials["extensions/common/crypto/ldp-verifiable-credentials"]
+    l3_extensions_common_crypto_lib_jws2020_lib["extensions/common/crypto/lib/jws2020-lib"]
+    l3_extensions_common_encryption_aes_encryption["extensions/common/encryption/aes-encryption"]
+    l3_extensions_common_events_events_cloud_http["extensions/common/events/events-cloud-http"]
+    l3_extensions_common_events_events_nats["extensions/common/events/events-nats"]
+    l3_extensions_common_http_jersey_core["extensions/common/http/jersey-core"]
+    l3_extensions_common_http_jersey_micrometer["extensions/common/http/jersey-micrometer"]
+    l3_extensions_common_http_jetty_core["extensions/common/http/jetty-core"]
+    l3_extensions_common_http_jetty_micrometer["extensions/common/http/jetty-micrometer"]
+    l3_extensions_common_iam_decentralized_claims_decentralized_claims_cel["extensions/common/iam/decentralized-claims/decentralized-claims-cel"]
+    l3_extensions_common_iam_decentralized_claims_decentralized_claims_core["extensions/common/iam/decentralized-claims/decentralized-claims-core"]
+    l3_extensions_common_iam_decentralized_claims_decentralized_claims_ldp["extensions/common/iam/decentralized-claims/decentralized-claims-ldp"]
+    l3_extensions_common_iam_decentralized_claims_decentralized_claims_service["extensions/common/iam/decentralized-claims/decentralized-claims-service"]
+    l3_extensions_common_iam_decentralized_claims_decentralized_claims_store_sql["extensions/common/iam/decentralized-claims/decentralized-claims-store-sql"]
+    l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_registry["extensions/common/iam/decentralized-claims/decentralized-claims-sts/decentralized-claims-sts-registry"]
+    l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_remote_client["extensions/common/iam/decentralized-claims/decentralized-claims-sts/decentralized-claims-sts-remote-client"]
+    l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_remote_registrar["extensions/common/iam/decentralized-claims/decentralized-claims-sts/decentralized-claims-sts-remote-registrar"]
+    l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_signature_registrar["extensions/common/iam/decentralized-claims/decentralized-claims-sts/decentralized-claims-sts-signature-registrar"]
+    l3_extensions_common_iam_decentralized_claims_decentralized_claims_transform["extensions/common/iam/decentralized-claims/decentralized-claims-transform"]
+    l3_extensions_common_iam_decentralized_identity_identity_did_core["extensions/common/iam/decentralized-identity/identity-did-core"]
+    l3_extensions_common_iam_decentralized_identity_identity_did_web["extensions/common/iam/decentralized-identity/identity-did-web"]
+    l3_extensions_common_iam_iam_mock["extensions/common/iam/iam-mock"]
+    l3_extensions_common_iam_oauth2_oauth2_client["extensions/common/iam/oauth2/oauth2-client"]
+    l3_extensions_common_iam_verifiable_credentials["extensions/common/iam/verifiable-credentials"]
+    l3_extensions_common_json_ld["extensions/common/json-ld"]
+    l3_extensions_common_metrics_micrometer_core["extensions/common/metrics/micrometer-core"]
+    l3_extensions_common_nats_nats_auth_nkey["extensions/common/nats/nats-auth-nkey"]
+    l3_extensions_common_otel_monitor["extensions/common/otel-monitor"]
+    l3_extensions_common_sql_sql_bootstrapper["extensions/common/sql/sql-bootstrapper"]
+    l3_extensions_common_sql_sql_core["extensions/common/sql/sql-core"]
+    l3_extensions_common_sql_sql_lease["extensions/common/sql/sql-lease"]
+    l3_extensions_common_sql_sql_lease_core["extensions/common/sql/sql-lease-core"]
+    l3_extensions_common_sql_sql_lease_spi["extensions/common/sql/sql-lease-spi"]
+    l3_extensions_common_sql_sql_pool_sql_pool_apache_commons["extensions/common/sql/sql-pool/sql-pool-apache-commons"]
+    l3_extensions_common_store_sql_cel_store_sql["extensions/common/store/sql/cel-store-sql"]
+    l3_extensions_common_store_sql_document_cache_store_sql["extensions/common/store/sql/document-cache-store-sql"]
+    l3_extensions_common_store_sql_jti_validation_store_sql["extensions/common/store/sql/jti-validation-store-sql"]
+    l3_extensions_common_store_sql_schema_validation_store_sql["extensions/common/store/sql/schema-validation-store-sql"]
+    l3_extensions_common_store_sql_task_store_sql["extensions/common/store/sql/task-store-sql"]
+    l3_extensions_common_transaction_transaction_local["extensions/common/transaction/transaction-local"]
+    l3_extensions_common_vault_vault_hashicorp["extensions/common/vault/vault-hashicorp"]
+    l3_extensions_control_plane_api_management_api_asset_api["extensions/control-plane/api/management-api/asset-api"]
+    l3_extensions_control_plane_api_management_api_catalog_api["extensions/control-plane/api/management-api/catalog-api"]
+    l3_extensions_control_plane_api_management_api_contract_agreement_api["extensions/control-plane/api/management-api/contract-agreement-api"]
+    l3_extensions_control_plane_api_management_api_contract_definition_api["extensions/control-plane/api/management-api/contract-definition-api"]
+    l3_extensions_control_plane_api_management_api_contract_negotiation_api["extensions/control-plane/api/management-api/contract-negotiation-api"]
+    l3_extensions_control_plane_api_management_api_data_plane_selector_api["extensions/control-plane/api/management-api/data-plane-selector-api"]
+    l3_extensions_control_plane_api_management_api_policy_definition_api["extensions/control-plane/api/management-api/policy-definition-api"]
+    l3_extensions_control_plane_api_management_api_secrets_api["extensions/control-plane/api/management-api/secrets-api"]
+    l3_extensions_control_plane_api_management_api_transfer_process_api["extensions/control-plane/api/management-api/transfer-process-api"]
+    l3_extensions_control_plane_api_management_api_v5_asset_api_v5["extensions/control-plane/api/management-api-v5/asset-api-v5"]
+    l3_extensions_control_plane_api_management_api_v5_catalog_api_v5["extensions/control-plane/api/management-api-v5/catalog-api-v5"]
+    l3_extensions_control_plane_api_management_api_v5_cel_api_v5["extensions/control-plane/api/management-api-v5/cel-api-v5"]
+    l3_extensions_control_plane_api_management_api_v5_contract_agreement_api_v5["extensions/control-plane/api/management-api-v5/contract-agreement-api-v5"]
+    l3_extensions_control_plane_api_management_api_v5_contract_definition_api_v5["extensions/control-plane/api/management-api-v5/contract-definition-api-v5"]
+    l3_extensions_control_plane_api_management_api_v5_contract_negotiation_api_v5["extensions/control-plane/api/management-api-v5/contract-negotiation-api-v5"]
+    l3_extensions_control_plane_api_management_api_v5_data_plane_selector_api_v5["extensions/control-plane/api/management-api-v5/data-plane-selector-api-v5"]
+    l3_extensions_control_plane_api_management_api_v5_dataspace_profile_context_api_v5["extensions/control-plane/api/management-api-v5/dataspace-profile-context-api-v5"]
+    l3_extensions_control_plane_api_management_api_v5_dcp_scope_api_v5["extensions/control-plane/api/management-api-v5/dcp-scope-api-v5"]
+    l3_extensions_control_plane_api_management_api_v5_discovery_api_v5["extensions/control-plane/api/management-api-v5/discovery-api-v5"]
+    l3_extensions_control_plane_api_management_api_v5_participant_context_api_v5["extensions/control-plane/api/management-api-v5/participant-context-api-v5"]
+    l3_extensions_control_plane_api_management_api_v5_participant_context_config_api_v5["extensions/control-plane/api/management-api-v5/participant-context-config-api-v5"]
+    l3_extensions_control_plane_api_management_api_v5_partner_api_v5["extensions/control-plane/api/management-api-v5/partner-api-v5"]
+    l3_extensions_control_plane_api_management_api_v5_policy_definition_api_v5["extensions/control-plane/api/management-api-v5/policy-definition-api-v5"]
+    l3_extensions_control_plane_api_management_api_v5_transfer_process_api_v5["extensions/control-plane/api/management-api-v5/transfer-process-api-v5"]
+    l3_extensions_control_plane_callback_callback_event_dispatcher["extensions/control-plane/callback/callback-event-dispatcher"]
+    l3_extensions_control_plane_callback_callback_static_endpoint["extensions/control-plane/callback/callback-static-endpoint"]
+    l3_extensions_control_plane_store_sql_asset_index_sql["extensions/control-plane/store/sql/asset-index-sql"]
+    l3_extensions_control_plane_store_sql_contract_definition_store_sql["extensions/control-plane/store/sql/contract-definition-store-sql"]
+    l3_extensions_control_plane_store_sql_contract_negotiation_store_sql["extensions/control-plane/store/sql/contract-negotiation-store-sql"]
+    l3_extensions_control_plane_store_sql_data_plane_instance_store_sql["extensions/control-plane/store/sql/data-plane-instance-store-sql"]
+    l3_extensions_control_plane_store_sql_dataspace_profile_store_sql["extensions/control-plane/store/sql/dataspace-profile-store-sql"]
+    l3_extensions_control_plane_store_sql_participantcontext_config_store_sql["extensions/control-plane/store/sql/participantcontext-config-store-sql"]
+    l3_extensions_control_plane_store_sql_participantcontext_store_sql["extensions/control-plane/store/sql/participantcontext-store-sql"]
+    l3_extensions_control_plane_store_sql_partner_store_sql["extensions/control-plane/store/sql/partner-store-sql"]
+    l3_extensions_control_plane_store_sql_policy_definition_store_sql["extensions/control-plane/store/sql/policy-definition-store-sql"]
+    l3_extensions_control_plane_store_sql_transfer_process_store_sql["extensions/control-plane/store/sql/transfer-process-store-sql"]
+    l3_extensions_control_plane_tasks_nats_publisher_negotiation_tasks_publisher_nats["extensions/control-plane/tasks/nats/publisher/negotiation-tasks-publisher-nats"]
+    l3_extensions_control_plane_tasks_nats_publisher_transfer_tasks_publisher_nats["extensions/control-plane/tasks/nats/publisher/transfer-tasks-publisher-nats"]
+    l3_extensions_control_plane_tasks_nats_subscriber_negotiation_tasks_subscriber_nats["extensions/control-plane/tasks/nats/subscriber/negotiation-tasks-subscriber-nats"]
+    l3_extensions_control_plane_tasks_nats_subscriber_transfer_tasks_subscriber_nats["extensions/control-plane/tasks/nats/subscriber/transfer-tasks-subscriber-nats"]
+    l3_extensions_federated_catalog_api_federated_catalog_api["extensions/federated-catalog/api/federated-catalog-api"]
+    l3_extensions_federated_catalog_store_sql_federated_catalog_cache_sql["extensions/federated-catalog/store/sql/federated-catalog-cache-sql"]
+    l3_extensions_federated_catalog_store_sql_target_node_directory_sql["extensions/federated-catalog/store/sql/target-node-directory-sql"]
+    l3_extensions_policy_monitor_store_sql_policy_monitor_store_sql["extensions/policy-monitor/store/sql/policy-monitor-store-sql"]
+    l3_spi_control_plane_spi["spi/control-plane-spi"]
+    l3_spi_core_spi["spi/core-spi"]
+    l3_spi_decentralized_claims_spi["spi/decentralized-claims-spi"]
+    l3_system_tests_e2e_federatedcatalog_tests_end2end_test_connector_runtime["system-tests/e2e-federatedcatalog-tests/end2end-test/connector-runtime"]
+    l3_system_tests_e2e_transfer_test_signaling_data_plane["system-tests/e2e-transfer-test/signaling-data-plane"]
+    l3_system_tests_tck_dps_tck_connector_under_test["system-tests/tck/dps-tck-connector-under-test"]
+    l3_system_tests_tck_dps_tck_virtual_connector_under_test["system-tests/tck/dps-tck-virtual-connector-under-test"]
+    l3_system_tests_tck_tasks_tck_extension["system-tests/tck/tasks-tck-extension"]
+    l3_system_tests_tck_tck_extension["system-tests/tck/tck-extension"]
+  end
+  l3_core_catalog_crawler_catalog_crawler_core -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_core_catalog_crawler_catalog_crawler_core -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_core_catalog_crawler_catalog_crawler_core -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_core_catalog_crawler_catalog_crawler_core -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_catalog_crawler_catalog_crawler_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_common_cel_core -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_core_common_cel_core -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_common_cel_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_common_connector_core -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_core_common_connector_core -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_common_connector_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_common_document_cache_core -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_core_common_document_cache_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_common_junit -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_common_lib_core_lib -->|"sync (java-import)"| l3_core_common_task_core
+  l3_core_common_lib_core_lib -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_common_lib_core_lib -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_common_lib_core_lib -->|"sync (java-import)"| l3_spi_decentralized_claims_spi
+  l3_core_common_participant_context_config_core -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_core_common_participant_context_config_core -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_common_participant_context_config_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_common_participant_context_connector_classic_core -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_common_participant_context_connector_classic_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_common_participant_context_connector_core -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_common_participant_context_connector_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_common_participant_context_core -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_core_common_participant_context_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_common_runtime_core -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_core_common_runtime_core -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_common_runtime_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_common_schema_validation_core -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_core_common_schema_validation_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_common_security_core -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_core_common_security_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_common_task_core -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_core_common_task_core -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_common_task_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_common_token_core -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_core_common_token_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_control_plane_control_plane_aggregate_services -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_core_control_plane_control_plane_aggregate_services -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_control_plane_control_plane_aggregate_services -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_control_plane_control_plane_catalog -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_control_plane_control_plane_catalog -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_control_plane_control_plane_contract -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_core_control_plane_control_plane_contract -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_control_plane_control_plane_contract -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_control_plane_control_plane_contract_manager -->|"sync (java-import)"| l3_core_control_plane_control_plane_contract
+  l3_core_control_plane_control_plane_contract_manager -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_core_control_plane_control_plane_contract_manager -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_control_plane_control_plane_contract_manager -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_control_plane_control_plane_contract_task_executor -->|"sync (java-import)"| l3_core_common_task_core
+  l3_core_control_plane_control_plane_contract_task_executor -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_control_plane_control_plane_contract_task_executor -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_control_plane_control_plane_core -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_core_control_plane_control_plane_core -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_core_control_plane_control_plane_core -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_control_plane_control_plane_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_control_plane_control_plane_transfer -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_core_control_plane_control_plane_transfer -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_core_control_plane_control_plane_transfer -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_control_plane_control_plane_transfer -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_control_plane_control_plane_transfer_manager -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_core_control_plane_control_plane_transfer_manager -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_control_plane_control_plane_transfer_manager -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_control_plane_control_plane_transfer_task_executor -->|"sync (java-import)"| l3_core_common_task_core
+  l3_core_control_plane_control_plane_transfer_task_executor -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_control_plane_control_plane_transfer_task_executor -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_control_plane_control_plane_transform -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_control_plane_control_plane_transform -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_control_plane_lib_control_plane_lib -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_core_control_plane_lib_control_plane_lib -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_control_plane_lib_control_plane_lib -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_control_plane_partner_cel -->|"sync (java-import)"| l3_core_common_cel_core
+  l3_core_control_plane_partner_cel -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_control_plane_partner_cel -->|"sync (java-import)"| l3_spi_core_spi
+  l3_core_policy_monitor_policy_monitor_core -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_core_policy_monitor_policy_monitor_core -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_core_policy_monitor_policy_monitor_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_data_plane_signaling_data_plane_signaling_core -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_data_protocols_data_plane_signaling_data_plane_signaling_core -->|"sync (java-import)"| l3_data_protocols_data_plane_signaling_data_plane_signaling_spi
+  l3_data_protocols_data_plane_signaling_data_plane_signaling_core -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_data_plane_signaling_data_plane_signaling_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_data_plane_signaling_data_plane_signaling_oauth2 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_data_protocols_data_plane_signaling_data_plane_signaling_oauth2 -->|"sync (java-import)"| l3_data_protocols_data_plane_signaling_data_plane_signaling_spi
+  l3_data_protocols_data_plane_signaling_data_plane_signaling_oauth2 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_data_plane_signaling_data_plane_signaling_oauth2 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_data_plane_signaling_data_plane_signaling_oauth2_token_exchange -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_data_protocols_data_plane_signaling_data_plane_signaling_oauth2_token_exchange -->|"sync (java-import)"| l3_data_protocols_data_plane_signaling_data_plane_signaling_spi
+  l3_data_protocols_data_plane_signaling_data_plane_signaling_oauth2_token_exchange -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_data_plane_signaling_data_plane_signaling_oauth2_token_exchange -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_data_plane_signaling_data_plane_signaling_spi -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_data_plane_signaling_data_plane_signaling_spi -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_catalog_2025_dsp_catalog_http_api_2025 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_data_protocols_dsp_dsp_2025_dsp_catalog_2025_dsp_catalog_http_api_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_2025_dsp_catalog_2025_dsp_catalog_http_api_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_catalog_2025_dsp_catalog_http_api_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_lib
+  l3_data_protocols_dsp_dsp_2025_dsp_catalog_2025_dsp_catalog_http_api_2025 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_catalog_2025_dsp_catalog_http_api_2025 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_catalog_2025_dsp_catalog_transform_2025 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_data_protocols_dsp_dsp_2025_dsp_catalog_2025_dsp_catalog_transform_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_2025_dsp_catalog_2025_dsp_catalog_transform_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_lib
+  l3_data_protocols_dsp_dsp_2025_dsp_catalog_2025_dsp_catalog_transform_2025 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_catalog_2025_dsp_catalog_transform_2025 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_http_api_configuration_2025 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_data_protocols_dsp_dsp_2025_dsp_http_api_configuration_2025 -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_data_protocols_dsp_dsp_2025_dsp_http_api_configuration_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_2025_dsp_http_api_configuration_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_http_api_configuration_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_http_api_configuration_2025 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_http_api_configuration_2025 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_negotiation_2025_dsp_negotiation_http_api_2025 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_data_protocols_dsp_dsp_2025_dsp_negotiation_2025_dsp_negotiation_http_api_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_2025_dsp_negotiation_2025_dsp_negotiation_http_api_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_negotiation_2025_dsp_negotiation_http_api_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_lib
+  l3_data_protocols_dsp_dsp_2025_dsp_negotiation_2025_dsp_negotiation_http_api_2025 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_negotiation_2025_dsp_negotiation_http_api_2025 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_negotiation_2025_dsp_negotiation_transform_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_2025_dsp_negotiation_2025_dsp_negotiation_transform_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_lib
+  l3_data_protocols_dsp_dsp_2025_dsp_negotiation_2025_dsp_negotiation_transform_2025 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_negotiation_2025_dsp_negotiation_transform_2025 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_spi_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_spi_2025 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_spi_2025 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_transfer_process_2025_dsp_transfer_process_http_api_2025 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_data_protocols_dsp_dsp_2025_dsp_transfer_process_2025_dsp_transfer_process_http_api_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_2025_dsp_transfer_process_2025_dsp_transfer_process_http_api_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_transfer_process_2025_dsp_transfer_process_http_api_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_lib
+  l3_data_protocols_dsp_dsp_2025_dsp_transfer_process_2025_dsp_transfer_process_http_api_2025 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_transfer_process_2025_dsp_transfer_process_http_api_2025 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_2025_dsp_transfer_process_2025_dsp_transfer_process_transform_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_2025_dsp_transfer_process_2025_dsp_transfer_process_transform_2025 -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_lib
+  l3_data_protocols_dsp_dsp_2025_dsp_transfer_process_2025_dsp_transfer_process_transform_2025 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_core_dsp_catalog_http_dispatcher -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_core_dsp_http_core
+  l3_data_protocols_dsp_dsp_core_dsp_catalog_http_dispatcher -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_core_dsp_catalog_http_dispatcher -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_core_dsp_catalog_http_dispatcher -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_core_dsp_http_api_base_configuration -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_data_protocols_dsp_dsp_core_dsp_http_api_base_configuration -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_core_dsp_http_api_base_configuration -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_core_dsp_http_api_base_configuration -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_core_dsp_http_core -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_core_dsp_http_core -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_core_dsp_http_core -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_spi
+  l3_data_protocols_dsp_dsp_core_dsp_http_core -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_core_dsp_http_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_core_dsp_negotiation_http_dispatcher -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_core_dsp_http_core
+  l3_data_protocols_dsp_dsp_core_dsp_negotiation_http_dispatcher -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_core_dsp_negotiation_http_dispatcher -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_spi
+  l3_data_protocols_dsp_dsp_core_dsp_negotiation_http_dispatcher -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_core_dsp_negotiation_http_dispatcher -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_core_dsp_transfer_process_http_dispatcher -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_core_dsp_http_core
+  l3_data_protocols_dsp_dsp_core_dsp_transfer_process_http_dispatcher -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_core_dsp_transfer_process_http_dispatcher -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_spi
+  l3_data_protocols_dsp_dsp_core_dsp_transfer_process_http_dispatcher -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_core_dsp_transfer_process_http_dispatcher -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_http_spi -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_http_spi -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_lib -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_data_protocols_dsp_dsp_lib -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_lib -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_lib -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_lib -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_spi -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_spi -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_version_dsp_version_http_api -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_lib
+  l3_data_protocols_dsp_dsp_version_dsp_version_http_api -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_version_dsp_version_http_api -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_catalog_http_api_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_catalog_http_api_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_catalog_http_api_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_lib
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_catalog_http_api_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_virtual_dsp_http_virtual_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_catalog_http_api_2025_virtual -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_catalog_http_api_2025_virtual -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_http_api_configuration_2025_virtual -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_http_api_configuration_2025_virtual -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_http_api_configuration_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_http_api_configuration_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_http_api_configuration_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_http_api_configuration_2025_virtual -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_http_api_configuration_2025_virtual -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_negotiation_http_api_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_negotiation_http_api_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_negotiation_http_api_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_lib
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_negotiation_http_api_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_virtual_dsp_http_virtual_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_negotiation_http_api_2025_virtual -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_negotiation_http_api_2025_virtual -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_transfer_process_http_api_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_transfer_process_http_api_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_transfer_process_http_api_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_lib
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_transfer_process_http_api_2025_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_virtual_dsp_http_virtual_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_transfer_process_http_api_2025_virtual -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_2025_virtual_dsp_transfer_process_http_api_2025_virtual -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_http_core_virtual -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_data_protocols_dsp_dsp_virtual_dsp_http_core_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_virtual_dsp_http_core_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_core_dsp_http_core
+  l3_data_protocols_dsp_dsp_virtual_dsp_http_core_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_http_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_http_core_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_virtual_dsp_http_virtual_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_http_core_virtual -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_http_core_virtual -->|"sync (java-import)"| l3_spi_core_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_metadata_http_api_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_data_protocols_dsp_dsp_virtual_dsp_metadata_http_api_virtual -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_lib
+  l3_data_protocols_dsp_dsp_virtual_dsp_metadata_http_api_virtual -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_data_protocols_dsp_dsp_virtual_dsp_metadata_http_api_virtual -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_api_api_core -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_api_api_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_api_api_observability -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_api_document_cache_api -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_api_document_cache_api -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_api_management_api_authorization -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_api_management_api_authorization -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_api_management_api_configuration -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_api_management_api_configuration -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_common_api_management_api_configuration -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_api_management_api_configuration -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_api_management_api_oauth2_authentication -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_api_management_api_oauth2_authentication -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_api_management_api_schema_validator -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_api_management_api_schema_validator -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_api_management_api_schema_validator -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_api_schema_validation_api -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_api_schema_validation_api -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_api_version_api -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_auth_auth_configuration -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_auth_auth_delegated -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_auth_auth_delegated -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_auth_auth_tokenbased -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_configuration_configuration_filesystem -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_configuration_configuration_filesystem -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_console_monitor -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_crypto_jwt_verifiable_credentials -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_crypto_jwt_verifiable_credentials -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_crypto_jwt_verifiable_credentials -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_crypto_jwt_verifiable_credentials -->|"sync (java-import)"| l3_spi_decentralized_claims_spi
+  l3_extensions_common_crypto_ldp_verifiable_credentials -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_crypto_ldp_verifiable_credentials -->|"sync (java-import)"| l3_extensions_common_crypto_lib_jws2020_lib
+  l3_extensions_common_crypto_ldp_verifiable_credentials -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_crypto_ldp_verifiable_credentials -->|"sync (java-import)"| l3_spi_decentralized_claims_spi
+  l3_extensions_common_crypto_lib_jws2020_lib -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_crypto_lib_jws2020_lib -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_encryption_aes_encryption -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_encryption_aes_encryption -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_events_events_cloud_http -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_events_events_nats -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_events_events_nats -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_http_jersey_core -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_http_jersey_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_http_jersey_micrometer -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_http_jetty_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_http_jetty_micrometer -->|"sync (java-import)"| l3_extensions_common_http_jetty_core
+  l3_extensions_common_http_jetty_micrometer -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_cel -->|"sync (java-import)"| l3_core_common_cel_core
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_cel -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_cel -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_core -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_core -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_core -->|"sync (java-import)"| l3_extensions_common_crypto_jwt_verifiable_credentials
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_core -->|"sync (java-import)"| l3_extensions_common_iam_decentralized_claims_decentralized_claims_service
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_core -->|"sync (java-import)"| l3_extensions_common_iam_decentralized_claims_decentralized_claims_transform
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_core -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_core -->|"sync (java-import)"| l3_spi_decentralized_claims_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_ldp -->|"sync (java-import)"| l3_extensions_common_crypto_ldp_verifiable_credentials
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_ldp -->|"sync (java-import)"| l3_extensions_common_crypto_lib_jws2020_lib
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_ldp -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_ldp -->|"sync (java-import)"| l3_spi_decentralized_claims_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_service -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_service -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_service -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_service -->|"sync (java-import)"| l3_spi_decentralized_claims_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_store_sql -->|"sync (java-import)"| l3_spi_decentralized_claims_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_registry -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_registry -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_registry -->|"sync (java-import)"| l3_spi_decentralized_claims_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_remote_client -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_remote_client -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_remote_client -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_remote_client -->|"sync (java-import)"| l3_spi_decentralized_claims_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_remote_registrar -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_remote_registrar -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_remote_registrar -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_remote_registrar -->|"sync (java-import)"| l3_spi_decentralized_claims_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_signature_registrar -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_signature_registrar -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_signature_registrar -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_sts_decentralized_claims_sts_signature_registrar -->|"sync (java-import)"| l3_spi_decentralized_claims_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_transform -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_transform -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_decentralized_claims_decentralized_claims_transform -->|"sync (java-import)"| l3_spi_decentralized_claims_spi
+  l3_extensions_common_iam_decentralized_identity_identity_did_core -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_iam_decentralized_identity_identity_did_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_decentralized_identity_identity_did_web -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_iam_decentralized_identity_identity_did_web -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_iam_mock -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_iam_iam_mock -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_oauth2_oauth2_client -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_iam_oauth2_oauth2_client -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_iam_verifiable_credentials -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_iam_verifiable_credentials -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_iam_verifiable_credentials -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_json_ld -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_metrics_micrometer_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_nats_nats_auth_nkey -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_otel_monitor -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_sql_sql_bootstrapper -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_sql_sql_bootstrapper -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_sql_sql_core -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_sql_sql_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_sql_sql_lease -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_sql_sql_lease -->|"sync (java-import)"| l3_extensions_common_sql_sql_lease_spi
+  l3_extensions_common_sql_sql_lease -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_sql_sql_lease_core -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_sql_sql_lease_core -->|"sync (java-import)"| l3_extensions_common_sql_sql_lease
+  l3_extensions_common_sql_sql_lease_core -->|"sync (java-import)"| l3_extensions_common_sql_sql_lease_spi
+  l3_extensions_common_sql_sql_lease_core -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_sql_sql_lease_spi -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_sql_sql_lease_spi -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_sql_sql_pool_sql_pool_apache_commons -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_sql_sql_pool_sql_pool_apache_commons -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_store_sql_cel_store_sql -->|"sync (java-import)"| l3_core_common_cel_core
+  l3_extensions_common_store_sql_cel_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_store_sql_cel_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_common_store_sql_cel_store_sql -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_store_sql_cel_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_store_sql_document_cache_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_store_sql_document_cache_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_common_store_sql_document_cache_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_store_sql_jti_validation_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_store_sql_jti_validation_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_common_store_sql_jti_validation_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_store_sql_schema_validation_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_store_sql_schema_validation_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_common_store_sql_schema_validation_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_store_sql_task_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_store_sql_task_store_sql -->|"sync (java-import)"| l3_core_common_task_core
+  l3_extensions_common_store_sql_task_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_common_store_sql_task_store_sql -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_store_sql_task_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_transaction_transaction_local -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_common_vault_vault_hashicorp -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_common_vault_vault_hashicorp -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_common_vault_vault_hashicorp -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_asset_api -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_asset_api -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_asset_api -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_catalog_api -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_catalog_api -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_catalog_api -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_catalog_api -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_contract_agreement_api -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_contract_agreement_api -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_contract_agreement_api -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_contract_agreement_api -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_contract_definition_api -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_contract_definition_api -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_contract_definition_api -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_contract_definition_api -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_contract_negotiation_api -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_contract_negotiation_api -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_contract_negotiation_api -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_contract_negotiation_api -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_data_plane_selector_api -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_data_plane_selector_api -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_data_plane_selector_api -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_policy_definition_api -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_policy_definition_api -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_policy_definition_api -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_policy_definition_api -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_secrets_api -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_secrets_api -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_secrets_api -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_transfer_process_api -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_transfer_process_api -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_transfer_process_api -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_transfer_process_api -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_asset_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_asset_api_v5 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_v5_asset_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_catalog_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_catalog_api_v5 -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_v5_catalog_api_v5 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_v5_catalog_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_cel_api_v5 -->|"sync (java-import)"| l3_core_common_cel_core
+  l3_extensions_control_plane_api_management_api_v5_cel_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_cel_api_v5 -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_v5_cel_api_v5 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_v5_cel_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_contract_agreement_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_contract_agreement_api_v5 -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_v5_contract_agreement_api_v5 -->|"sync (java-import)"| l3_extensions_control_plane_api_management_api_contract_agreement_api
+  l3_extensions_control_plane_api_management_api_v5_contract_agreement_api_v5 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_v5_contract_agreement_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_contract_definition_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_contract_definition_api_v5 -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_v5_contract_definition_api_v5 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_v5_contract_definition_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_contract_negotiation_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_contract_negotiation_api_v5 -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_v5_contract_negotiation_api_v5 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_v5_contract_negotiation_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_data_plane_selector_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_data_plane_selector_api_v5 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_v5_data_plane_selector_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_dataspace_profile_context_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_dataspace_profile_context_api_v5 -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_v5_dataspace_profile_context_api_v5 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_v5_dataspace_profile_context_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_dcp_scope_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_dcp_scope_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_dcp_scope_api_v5 -->|"sync (java-import)"| l3_spi_decentralized_claims_spi
+  l3_extensions_control_plane_api_management_api_v5_discovery_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_discovery_api_v5 -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_v5_discovery_api_v5 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_v5_discovery_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_participant_context_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_participant_context_api_v5 -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_v5_participant_context_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_participant_context_config_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_participant_context_config_api_v5 -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_v5_participant_context_config_api_v5 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_v5_participant_context_config_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_partner_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_partner_api_v5 -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_v5_partner_api_v5 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_v5_partner_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_policy_definition_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_policy_definition_api_v5 -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_v5_policy_definition_api_v5 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_v5_policy_definition_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_api_management_api_v5_transfer_process_api_v5 -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_api_management_api_v5_transfer_process_api_v5 -->|"sync (java-import)"| l3_core_control_plane_control_plane_transform
+  l3_extensions_control_plane_api_management_api_v5_transfer_process_api_v5 -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_api_management_api_v5_transfer_process_api_v5 -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_callback_callback_event_dispatcher -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_callback_callback_event_dispatcher -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_callback_callback_static_endpoint -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_callback_callback_static_endpoint -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_store_sql_asset_index_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_store_sql_asset_index_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_control_plane_store_sql_asset_index_sql -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_store_sql_asset_index_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_store_sql_contract_definition_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_store_sql_contract_definition_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_control_plane_store_sql_contract_definition_store_sql -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_store_sql_contract_definition_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_store_sql_contract_negotiation_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_store_sql_contract_negotiation_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_control_plane_store_sql_contract_negotiation_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_lease
+  l3_extensions_control_plane_store_sql_contract_negotiation_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_lease_spi
+  l3_extensions_control_plane_store_sql_contract_negotiation_store_sql -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_store_sql_contract_negotiation_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_store_sql_data_plane_instance_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_store_sql_data_plane_instance_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_control_plane_store_sql_data_plane_instance_store_sql -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_store_sql_data_plane_instance_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_store_sql_dataspace_profile_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_store_sql_dataspace_profile_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_control_plane_store_sql_dataspace_profile_store_sql -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_store_sql_dataspace_profile_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_store_sql_participantcontext_config_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_store_sql_participantcontext_config_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_control_plane_store_sql_participantcontext_config_store_sql -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_store_sql_participantcontext_config_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_store_sql_participantcontext_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_store_sql_participantcontext_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_control_plane_store_sql_participantcontext_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_store_sql_partner_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_store_sql_partner_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_control_plane_store_sql_partner_store_sql -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_store_sql_partner_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_store_sql_policy_definition_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_store_sql_policy_definition_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_control_plane_store_sql_policy_definition_store_sql -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_store_sql_policy_definition_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_store_sql_transfer_process_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_store_sql_transfer_process_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_control_plane_store_sql_transfer_process_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_lease
+  l3_extensions_control_plane_store_sql_transfer_process_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_lease_spi
+  l3_extensions_control_plane_store_sql_transfer_process_store_sql -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_store_sql_transfer_process_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_tasks_nats_publisher_negotiation_tasks_publisher_nats -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_tasks_nats_publisher_negotiation_tasks_publisher_nats -->|"sync (java-import)"| l3_core_common_task_core
+  l3_extensions_control_plane_tasks_nats_publisher_negotiation_tasks_publisher_nats -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_tasks_nats_publisher_negotiation_tasks_publisher_nats -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_tasks_nats_publisher_transfer_tasks_publisher_nats -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_tasks_nats_publisher_transfer_tasks_publisher_nats -->|"sync (java-import)"| l3_core_common_task_core
+  l3_extensions_control_plane_tasks_nats_publisher_transfer_tasks_publisher_nats -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_tasks_nats_publisher_transfer_tasks_publisher_nats -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_tasks_nats_subscriber_negotiation_tasks_subscriber_nats -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_tasks_nats_subscriber_negotiation_tasks_subscriber_nats -->|"sync (java-import)"| l3_core_common_task_core
+  l3_extensions_control_plane_tasks_nats_subscriber_negotiation_tasks_subscriber_nats -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_tasks_nats_subscriber_negotiation_tasks_subscriber_nats -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_control_plane_tasks_nats_subscriber_transfer_tasks_subscriber_nats -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_control_plane_tasks_nats_subscriber_transfer_tasks_subscriber_nats -->|"sync (java-import)"| l3_core_common_task_core
+  l3_extensions_control_plane_tasks_nats_subscriber_transfer_tasks_subscriber_nats -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_control_plane_tasks_nats_subscriber_transfer_tasks_subscriber_nats -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_federated_catalog_api_federated_catalog_api -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_federated_catalog_api_federated_catalog_api -->|"sync (java-import)"| l3_core_control_plane_lib_control_plane_lib
+  l3_extensions_federated_catalog_api_federated_catalog_api -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_2025_dsp_spi_2025
+  l3_extensions_federated_catalog_api_federated_catalog_api -->|"sync (java-import)"| l3_data_protocols_dsp_dsp_lib
+  l3_extensions_federated_catalog_api_federated_catalog_api -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_federated_catalog_api_federated_catalog_api -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_federated_catalog_store_sql_federated_catalog_cache_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_federated_catalog_store_sql_federated_catalog_cache_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_federated_catalog_store_sql_federated_catalog_cache_sql -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_federated_catalog_store_sql_federated_catalog_cache_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_federated_catalog_store_sql_target_node_directory_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_federated_catalog_store_sql_target_node_directory_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_federated_catalog_store_sql_target_node_directory_sql -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_federated_catalog_store_sql_target_node_directory_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_extensions_policy_monitor_store_sql_policy_monitor_store_sql -->|"sync (java-import)"| l3_core_common_lib_core_lib
+  l3_extensions_policy_monitor_store_sql_policy_monitor_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_bootstrapper
+  l3_extensions_policy_monitor_store_sql_policy_monitor_store_sql -->|"sync (java-import)"| l3_extensions_common_sql_sql_lease
+  l3_extensions_policy_monitor_store_sql_policy_monitor_store_sql -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_extensions_policy_monitor_store_sql_policy_monitor_store_sql -->|"sync (java-import)"| l3_spi_core_spi
+  l3_spi_control_plane_spi -->|"sync (java-import)"| l3_core_common_task_core
+  l3_spi_control_plane_spi -->|"sync (java-import)"| l3_spi_core_spi
+  l3_spi_core_spi -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_spi_decentralized_claims_spi -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_spi_decentralized_claims_spi -->|"sync (java-import)"| l3_spi_core_spi
+  l3_system_tests_e2e_federatedcatalog_tests_end2end_test_connector_runtime -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_system_tests_e2e_federatedcatalog_tests_end2end_test_connector_runtime -->|"sync (java-import)"| l3_spi_core_spi
+  l3_system_tests_e2e_transfer_test_signaling_data_plane -->|"sync (java-import)"| l3_spi_core_spi
+  l3_system_tests_tck_dps_tck_connector_under_test -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_system_tests_tck_dps_tck_connector_under_test -->|"sync (java-import)"| l3_spi_core_spi
+  l3_system_tests_tck_dps_tck_virtual_connector_under_test -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_system_tests_tck_dps_tck_virtual_connector_under_test -->|"sync (java-import)"| l3_spi_core_spi
+  l3_system_tests_tck_tasks_tck_extension -->|"sync (java-import)"| l3_core_common_task_core
+  l3_system_tests_tck_tasks_tck_extension -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_system_tests_tck_tasks_tck_extension -->|"sync (java-import)"| l3_spi_core_spi
+  l3_system_tests_tck_tck_extension -->|"sync (java-import)"| l3_spi_control_plane_spi
+  l3_system_tests_tck_tck_extension -->|"sync (java-import)"| l3_spi_core_spi

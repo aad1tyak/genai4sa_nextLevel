@@ -1,0 +1,53 @@
+flowchart LR
+  subgraph L2["C4 Level 2: Containers (Docker Compose)"]
+    L2_N01["db\n[Datastore]"]
+    L2_N02["redis\n[Queue]"]
+  end
+  subgraph L3["C4 Level 3: Python Modules"]
+    L3_N01["accounts"]
+    L3_N02["audits"]
+    L3_N03["comparisons"]
+    L3_N04["config"]
+    L3_N05["core"]
+    L3_N06["documents"]
+    L3_N07["evals"]
+    L3_N08["findings"]
+    L3_N09["health"]
+    L3_N10["lineage"]
+    L3_N11["observability"]
+    L3_N12["reviews"]
+    L3_N13["sectioning"]
+    L3_N14["statements"]
+  end
+  L3_N02 -->|"sync (python-import)"| L3_N05
+  L3_N03 -->|"sync (python-import)"| L3_N02
+  L3_N03 -->|"sync (python-import)"| L3_N05
+  L3_N03 -->|"sync (python-import)"| L3_N06
+  L3_N03 -->|"sync (python-import)"| L3_N08
+  L3_N03 -->|"sync (python-import)"| L3_N11
+  L3_N03 -->|"sync (python-import)"| L3_N12
+  L3_N03 -->|"sync (python-import)"| L3_N14
+  L3_N04 -->|"sync (python-import)"| L3_N11
+  L3_N06 -->|"async (celery-task-import)"| L3_N02
+  L3_N06 -->|"sync (python-import)"| L3_N05
+  L3_N06 -->|"sync (python-import)"| L3_N10
+  L3_N06 -->|"async (celery-task-import)"| L3_N14
+  L3_N07 -->|"sync (python-import)"| L3_N05
+  L3_N08 -->|"sync (python-import)"| L3_N03
+  L3_N08 -->|"sync (python-import)"| L3_N05
+  L3_N08 -->|"sync (python-import)"| L3_N06
+  L3_N08 -->|"sync (python-import)"| L3_N11
+  L3_N08 -->|"sync (python-import)"| L3_N14
+  L3_N10 -->|"sync (python-import)"| L3_N05
+  L3_N10 -->|"sync (python-import)"| L3_N06
+  L3_N11 -->|"sync (python-import)"| L3_N03
+  L3_N11 -->|"sync (python-import)"| L3_N05
+  L3_N11 -->|"sync (python-import)"| L3_N06
+  L3_N11 -->|"sync (python-import)"| L3_N07
+  L3_N11 -->|"sync (python-import)"| L3_N08
+  L3_N11 -->|"sync (python-import)"| L3_N12
+  L3_N12 -->|"sync (python-import)"| L3_N02
+  L3_N12 -->|"sync (python-import)"| L3_N05
+  L3_N12 -->|"sync (python-import)"| L3_N08
+  L3_N14 -->|"sync (python-import)"| L3_N05
+  L3_N14 -->|"sync (python-import)"| L3_N06

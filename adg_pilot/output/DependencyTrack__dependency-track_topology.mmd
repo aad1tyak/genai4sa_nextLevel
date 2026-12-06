@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph L2["C4 Level 2: Containers and Runtime Processes"]
+    l2_traefik["traefik\n[Gateway]"]
+    l2_frontend["frontend\n[Service]"]
+    l2_apiserver["apiserver\n[Service]"]
+    l2_postgres["postgres\n[Datastore]"]
+  end
+  subgraph L3["C4 Level 3: Python Modules"]
+    l3_apiserver["apiserver"]
+    l3_e2e["e2e"]
+    l3_migration["migration"]
+    l3_secret_management["secret-management"]
+    l3_support_flyway["support/flyway"]
+    l3_support_jdbi["support/jdbi"]
+    l3_support_net["support/net"]
+    l3_support_os_distro_metadata["support/os-distro-metadata"]
+    l3_support_smallrye_config_secret_handler_file["support/smallrye-config-secret-handler-file"]
+    l3_support_smallrye_config_source_memory["support/smallrye-config-source-memory"]
+    l3_support_swagger_model_converters["support/swagger-model-converters"]
+    l3_support_test_database["support/test-database"]
+    l3_support_v4_migrator["support/v4-migrator"]
+  end
+  l2_apiserver -->|"rw (compose-depends_on)"| l2_postgres
+  l3_apiserver -->|"sync (java-import)"| l3_migration
+  l3_apiserver -->|"sync (java-import)"| l3_secret_management
+  l3_apiserver -->|"sync (java-import)"| l3_support_jdbi
+  l3_apiserver -->|"sync (java-import)"| l3_support_net
+  l3_secret_management -->|"sync (java-import)"| l3_apiserver
+  l3_support_test_database -->|"sync (java-import)"| l3_migration
+  l3_support_v4_migrator -->|"sync (java-import)"| l3_migration

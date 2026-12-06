@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph L2["C4 Level 2: Containers and Runtime Processes"]
+    l2_james["james\n[Service]"]
+    l2_opensearch["opensearch\n[Datastore]"]
+    l2_cassandra["cassandra\n[Service]"]
+    l2_tika["tika\n[Service]"]
+    l2_rabbitmq["rabbitmq\n[Queue]"]
+    l2_s3["s3\n[Service]"]
+    l2_clamav["clamav\n[Service]"]
+  end
+  subgraph L3["C4 Level 3: Python Modules"]
+    l3_core["core"]
+    l3_javax_mail_extension["javax-mail-extension"]
+    l3_json["json"]
+    l3_mdn["mdn"]
+    l3_testing_base["testing/base"]
+  end
+  l2_james -->|"sync (compose-depends_on)"| l2_cassandra
+  l2_james -->|"rw (compose-depends_on)"| l2_opensearch
+  l2_james -->|"sync (compose-depends_on)"| l2_tika
+  l2_james -->|"async (compose-depends_on)"| l2_rabbitmq
+  l2_james -->|"sync (compose-depends_on)"| l2_s3
+  l2_james -->|"sync (compose-depends_on)"| l2_clamav
+  l3_mdn -->|"sync (java-import)"| l3_core
+  l3_mdn -->|"sync (java-import)"| l3_javax_mail_extension

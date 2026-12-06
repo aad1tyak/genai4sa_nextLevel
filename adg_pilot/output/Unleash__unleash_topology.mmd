@@ -1,0 +1,202 @@
+flowchart LR
+  subgraph L2["C4 Level 2: Containers and Runtime Processes"]
+    l2_web["web\n[Service]"]
+    l2_db["db\n[Datastore]"]
+    l2_frontend["frontend\n[Service]"]
+  end
+  subgraph L3["C4 Level 3: Python Modules"]
+    l3_frontend["frontend"]
+    l3_src_lib_features_access["src/lib/features/access"]
+    l3_src_lib_features_api_tokens["src/lib/features/api-tokens"]
+    l3_src_lib_features_apitokencache["src/lib/features/apitokencache"]
+    l3_src_lib_features_apitokensv2["src/lib/features/apitokensv2"]
+    l3_src_lib_features_applications["src/lib/features/applications"]
+    l3_src_lib_features_change_request_access_service["src/lib/features/change-request-access-service"]
+    l3_src_lib_features_change_request_segment_usage_service["src/lib/features/change-request-segment-usage-service"]
+    l3_src_lib_features_client_feature_toggles["src/lib/features/client-feature-toggles"]
+    l3_src_lib_features_constraints["src/lib/features/constraints"]
+    l3_src_lib_features_context["src/lib/features/context"]
+    l3_src_lib_features_dependent_features["src/lib/features/dependent-features"]
+    l3_src_lib_features_edgetokens["src/lib/features/edgetokens"]
+    l3_src_lib_features_environments["src/lib/features/environments"]
+    l3_src_lib_features_events["src/lib/features/events"]
+    l3_src_lib_features_export_import_toggles["src/lib/features/export-import-toggles"]
+    l3_src_lib_features_feature_lifecycle["src/lib/features/feature-lifecycle"]
+    l3_src_lib_features_feature_links["src/lib/features/feature-links"]
+    l3_src_lib_features_feature_naming_pattern["src/lib/features/feature-naming-pattern"]
+    l3_src_lib_features_feature_search["src/lib/features/feature-search"]
+    l3_src_lib_features_feature_toggle["src/lib/features/feature-toggle"]
+    l3_src_lib_features_frontend_api["src/lib/features/frontend-api"]
+    l3_src_lib_features_group["src/lib/features/group"]
+    l3_src_lib_features_instance_stats["src/lib/features/instance-stats"]
+    l3_src_lib_features_integration_events["src/lib/features/integration-events"]
+    l3_src_lib_features_maintenance["src/lib/features/maintenance"]
+    l3_src_lib_features_onboarding["src/lib/features/onboarding"]
+    l3_src_lib_features_pat["src/lib/features/pat"]
+    l3_src_lib_features_payload_schema["src/lib/features/payload-schema"]
+    l3_src_lib_features_personal_dashboard["src/lib/features/personal-dashboard"]
+    l3_src_lib_features_playground["src/lib/features/playground"]
+    l3_src_lib_features_private_project["src/lib/features/private-project"]
+    l3_src_lib_features_productivity_report["src/lib/features/productivity-report"]
+    l3_src_lib_features_project["src/lib/features/project"]
+    l3_src_lib_features_project_environments["src/lib/features/project-environments"]
+    l3_src_lib_features_project_insights["src/lib/features/project-insights"]
+    l3_src_lib_features_project_status["src/lib/features/project-status"]
+    l3_src_lib_features_release_plans["src/lib/features/release-plans"]
+    l3_src_lib_features_resource_limits["src/lib/features/resource-limits"]
+    l3_src_lib_features_scheduler["src/lib/features/scheduler"]
+    l3_src_lib_features_segment["src/lib/features/segment"]
+    l3_src_lib_features_settings["src/lib/features/settings"]
+    l3_src_lib_features_tag_type["src/lib/features/tag-type"]
+    l3_src_lib_features_tag_usage["src/lib/features/tag-usage"]
+    l3_src_lib_features_traffic_data_usage["src/lib/features/traffic-data-usage"]
+    l3_src_lib_features_ui_observability_controller["src/lib/features/ui-observability-controller"]
+    l3_src_lib_features_unique_connection["src/lib/features/unique-connection"]
+    l3_src_lib_features_user_recent_flags["src/lib/features/user-recent-flags"]
+    l3_src_lib_features_user_settings["src/lib/features/user-settings"]
+    l3_src_lib_features_user_subscriptions["src/lib/features/user-subscriptions"]
+    l3_src_lib_features_users["src/lib/features/users"]
+  end
+  l2_web -->|"rw (compose-depends_on)"| l2_db
+  l3_src_lib_features_access -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_access -->|"sync (ts-import)"| l3_src_lib_features_project_environments
+  l3_src_lib_features_api_tokens -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_api_tokens -->|"sync (ts-import)"| l3_src_lib_features_project_environments
+  l3_src_lib_features_api_tokens -->|"sync (ts-import)"| l3_src_lib_features_resource_limits
+  l3_src_lib_features_apitokensv2 -->|"sync (ts-import)"| l3_src_lib_features_apitokencache
+  l3_src_lib_features_apitokensv2 -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_apitokensv2 -->|"sync (ts-import)"| l3_src_lib_features_project_environments
+  l3_src_lib_features_applications -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_change_request_access_service -->|"sync (ts-import)"| l3_src_lib_features_access
+  l3_src_lib_features_client_feature_toggles -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_client_feature_toggles -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_client_feature_toggles -->|"sync (ts-import)"| l3_src_lib_features_segment
+  l3_src_lib_features_constraints -->|"sync (ts-import)"| l3_src_lib_features_context
+  l3_src_lib_features_context -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_context -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_context -->|"sync (ts-import)"| l3_src_lib_features_private_project
+  l3_src_lib_features_dependent_features -->|"sync (ts-import)"| l3_src_lib_features_change_request_access_service
+  l3_src_lib_features_dependent_features -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_dependent_features -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_environments -->|"sync (ts-import)"| l3_src_lib_features_project_environments
+  l3_src_lib_features_events -->|"sync (ts-import)"| l3_src_lib_features_access
+  l3_src_lib_features_events -->|"sync (ts-import)"| l3_src_lib_features_client_feature_toggles
+  l3_src_lib_features_events -->|"sync (ts-import)"| l3_src_lib_features_feature_search
+  l3_src_lib_features_events -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_events -->|"sync (ts-import)"| l3_src_lib_features_private_project
+  l3_src_lib_features_export_import_toggles -->|"sync (ts-import)"| l3_src_lib_features_access
+  l3_src_lib_features_export_import_toggles -->|"sync (ts-import)"| l3_src_lib_features_client_feature_toggles
+  l3_src_lib_features_export_import_toggles -->|"sync (ts-import)"| l3_src_lib_features_context
+  l3_src_lib_features_export_import_toggles -->|"sync (ts-import)"| l3_src_lib_features_dependent_features
+  l3_src_lib_features_export_import_toggles -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_export_import_toggles -->|"sync (ts-import)"| l3_src_lib_features_feature_links
+  l3_src_lib_features_export_import_toggles -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_export_import_toggles -->|"sync (ts-import)"| l3_src_lib_features_payload_schema
+  l3_src_lib_features_export_import_toggles -->|"sync (ts-import)"| l3_src_lib_features_private_project
+  l3_src_lib_features_export_import_toggles -->|"sync (ts-import)"| l3_src_lib_features_segment
+  l3_src_lib_features_export_import_toggles -->|"sync (ts-import)"| l3_src_lib_features_tag_type
+  l3_src_lib_features_export_import_toggles -->|"sync (ts-import)"| l3_src_lib_features_tag_usage
+  l3_src_lib_features_feature_lifecycle -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_feature_lifecycle -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_feature_lifecycle -->|"sync (ts-import)"| l3_src_lib_features_private_project
+  l3_src_lib_features_feature_lifecycle -->|"sync (ts-import)"| l3_src_lib_features_project_environments
+  l3_src_lib_features_feature_links -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_feature_links -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_feature_search -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_feature_search -->|"sync (ts-import)"| l3_src_lib_features_private_project
+  l3_src_lib_features_feature_toggle -->|"sync (ts-import)"| l3_src_lib_features_change_request_access_service
+  l3_src_lib_features_feature_toggle -->|"sync (ts-import)"| l3_src_lib_features_client_feature_toggles
+  l3_src_lib_features_feature_toggle -->|"sync (ts-import)"| l3_src_lib_features_constraints
+  l3_src_lib_features_feature_toggle -->|"sync (ts-import)"| l3_src_lib_features_context
+  l3_src_lib_features_feature_toggle -->|"sync (ts-import)"| l3_src_lib_features_dependent_features
+  l3_src_lib_features_feature_toggle -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_feature_toggle -->|"sync (ts-import)"| l3_src_lib_features_feature_lifecycle
+  l3_src_lib_features_feature_toggle -->|"sync (ts-import)"| l3_src_lib_features_feature_links
+  l3_src_lib_features_feature_toggle -->|"sync (ts-import)"| l3_src_lib_features_feature_naming_pattern
+  l3_src_lib_features_feature_toggle -->|"sync (ts-import)"| l3_src_lib_features_payload_schema
+  l3_src_lib_features_feature_toggle -->|"sync (ts-import)"| l3_src_lib_features_project
+  l3_src_lib_features_feature_toggle -->|"sync (ts-import)"| l3_src_lib_features_project_environments
+  l3_src_lib_features_feature_toggle -->|"sync (ts-import)"| l3_src_lib_features_resource_limits
+  l3_src_lib_features_feature_toggle -->|"sync (ts-import)"| l3_src_lib_features_segment
+  l3_src_lib_features_frontend_api -->|"sync (ts-import)"| l3_src_lib_features_client_feature_toggles
+  l3_src_lib_features_frontend_api -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_frontend_api -->|"sync (ts-import)"| l3_src_lib_features_playground
+  l3_src_lib_features_frontend_api -->|"sync (ts-import)"| l3_src_lib_features_segment
+  l3_src_lib_features_frontend_api -->|"sync (ts-import)"| l3_src_lib_features_settings
+  l3_src_lib_features_group -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_instance_stats -->|"sync (ts-import)"| l3_src_lib_features_context
+  l3_src_lib_features_instance_stats -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_instance_stats -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_instance_stats -->|"sync (ts-import)"| l3_src_lib_features_project
+  l3_src_lib_features_instance_stats -->|"sync (ts-import)"| l3_src_lib_features_project_environments
+  l3_src_lib_features_instance_stats -->|"sync (ts-import)"| l3_src_lib_features_release_plans
+  l3_src_lib_features_instance_stats -->|"sync (ts-import)"| l3_src_lib_features_segment
+  l3_src_lib_features_instance_stats -->|"sync (ts-import)"| l3_src_lib_features_settings
+  l3_src_lib_features_instance_stats -->|"sync (ts-import)"| l3_src_lib_features_traffic_data_usage
+  l3_src_lib_features_instance_stats -->|"sync (ts-import)"| l3_src_lib_features_users
+  l3_src_lib_features_maintenance -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_maintenance -->|"sync (ts-import)"| l3_src_lib_features_scheduler
+  l3_src_lib_features_maintenance -->|"sync (ts-import)"| l3_src_lib_features_settings
+  l3_src_lib_features_onboarding -->|"sync (ts-import)"| l3_src_lib_features_feature_lifecycle
+  l3_src_lib_features_onboarding -->|"sync (ts-import)"| l3_src_lib_features_project
+  l3_src_lib_features_onboarding -->|"sync (ts-import)"| l3_src_lib_features_users
+  l3_src_lib_features_pat -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_payload_schema -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_payload_schema -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_personal_dashboard -->|"sync (ts-import)"| l3_src_lib_features_onboarding
+  l3_src_lib_features_personal_dashboard -->|"sync (ts-import)"| l3_src_lib_features_private_project
+  l3_src_lib_features_personal_dashboard -->|"sync (ts-import)"| l3_src_lib_features_project
+  l3_src_lib_features_playground -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_playground -->|"sync (ts-import)"| l3_src_lib_features_private_project
+  l3_src_lib_features_playground -->|"sync (ts-import)"| l3_src_lib_features_segment
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_access
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_api_tokens
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_context
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_dependent_features
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_edgetokens
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_feature_lifecycle
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_feature_links
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_feature_naming_pattern
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_feature_search
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_onboarding
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_private_project
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_project_environments
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_project_insights
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_project_status
+  l3_src_lib_features_project -->|"sync (ts-import)"| l3_src_lib_features_resource_limits
+  l3_src_lib_features_project_environments -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_project_environments -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_project_environments -->|"sync (ts-import)"| l3_src_lib_features_project
+  l3_src_lib_features_project_insights -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_project_insights -->|"sync (ts-import)"| l3_src_lib_features_project
+  l3_src_lib_features_project_status -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_project_status -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_project_status -->|"sync (ts-import)"| l3_src_lib_features_project
+  l3_src_lib_features_project_status -->|"sync (ts-import)"| l3_src_lib_features_segment
+  l3_src_lib_features_release_plans -->|"sync (ts-import)"| l3_src_lib_features_change_request_access_service
+  l3_src_lib_features_release_plans -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_release_plans -->|"sync (ts-import)"| l3_src_lib_features_payload_schema
+  l3_src_lib_features_scheduler -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_scheduler -->|"sync (ts-import)"| l3_src_lib_features_maintenance
+  l3_src_lib_features_scheduler -->|"sync (ts-import)"| l3_src_lib_features_settings
+  l3_src_lib_features_segment -->|"sync (ts-import)"| l3_src_lib_features_change_request_access_service
+  l3_src_lib_features_segment -->|"sync (ts-import)"| l3_src_lib_features_change_request_segment_usage_service
+  l3_src_lib_features_segment -->|"sync (ts-import)"| l3_src_lib_features_constraints
+  l3_src_lib_features_segment -->|"sync (ts-import)"| l3_src_lib_features_context
+  l3_src_lib_features_segment -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_segment -->|"sync (ts-import)"| l3_src_lib_features_feature_toggle
+  l3_src_lib_features_segment -->|"sync (ts-import)"| l3_src_lib_features_private_project
+  l3_src_lib_features_segment -->|"sync (ts-import)"| l3_src_lib_features_release_plans
+  l3_src_lib_features_segment -->|"sync (ts-import)"| l3_src_lib_features_resource_limits
+  l3_src_lib_features_settings -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_tag_type -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_tag_type -->|"sync (ts-import)"| l3_src_lib_features_feature_search
+  l3_src_lib_features_tag_type -->|"sync (ts-import)"| l3_src_lib_features_private_project
+  l3_src_lib_features_tag_type -->|"sync (ts-import)"| l3_src_lib_features_tag_usage
+  l3_src_lib_features_tag_usage -->|"sync (ts-import)"| l3_src_lib_features_tag_type
+  l3_src_lib_features_user_recent_flags -->|"sync (ts-import)"| l3_src_lib_features_feature_search
+  l3_src_lib_features_user_recent_flags -->|"sync (ts-import)"| l3_src_lib_features_private_project
+  l3_src_lib_features_user_subscriptions -->|"sync (ts-import)"| l3_src_lib_features_events
+  l3_src_lib_features_users -->|"sync (ts-import)"| l3_src_lib_features_settings

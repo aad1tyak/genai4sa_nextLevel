@@ -1,0 +1,612 @@
+flowchart LR
+  subgraph L2["C4 Level 2: Containers and Runtime Processes"]
+    l2_psql["psql\n[Datastore]"]
+    l2_redis["redis\n[Queue]"]
+    l2_opensearch["opensearch\n[Datastore]"]
+  end
+  subgraph L3["C4 Level 3: Python Modules"]
+    l3_packages_app["packages/app"]
+    l3_packages_app_defaults["packages/app-defaults"]
+    l3_packages_app_example_plugin["packages/app-example-plugin"]
+    l3_packages_app_legacy["packages/app-legacy"]
+    l3_packages_backend["packages/backend"]
+    l3_packages_backend_app_api["packages/backend-app-api"]
+    l3_packages_backend_defaults["packages/backend-defaults"]
+    l3_packages_backend_dev_utils["packages/backend-dev-utils"]
+    l3_packages_backend_dynamic_feature_service["packages/backend-dynamic-feature-service"]
+    l3_packages_backend_internal["packages/backend-internal"]
+    l3_packages_backend_openapi_utils["packages/backend-openapi-utils"]
+    l3_packages_backend_plugin_api["packages/backend-plugin-api"]
+    l3_packages_backend_test_utils["packages/backend-test-utils"]
+    l3_packages_catalog_client["packages/catalog-client"]
+    l3_packages_catalog_model["packages/catalog-model"]
+    l3_packages_cli["packages/cli"]
+    l3_packages_cli_common["packages/cli-common"]
+    l3_packages_cli_defaults["packages/cli-defaults"]
+    l3_packages_cli_internal["packages/cli-internal"]
+    l3_packages_cli_module_actions["packages/cli-module-actions"]
+    l3_packages_cli_module_auth["packages/cli-module-auth"]
+    l3_packages_cli_module_build["packages/cli-module-build"]
+    l3_packages_cli_module_catalog["packages/cli-module-catalog"]
+    l3_packages_cli_module_config["packages/cli-module-config"]
+    l3_packages_cli_module_github["packages/cli-module-github"]
+    l3_packages_cli_module_info["packages/cli-module-info"]
+    l3_packages_cli_module_lint["packages/cli-module-lint"]
+    l3_packages_cli_module_maintenance["packages/cli-module-maintenance"]
+    l3_packages_cli_module_migrate["packages/cli-module-migrate"]
+    l3_packages_cli_module_new["packages/cli-module-new"]
+    l3_packages_cli_module_package_manager_yarn["packages/cli-module-package-manager-yarn"]
+    l3_packages_cli_module_scaffolder["packages/cli-module-scaffolder"]
+    l3_packages_cli_module_search["packages/cli-module-search"]
+    l3_packages_cli_module_test_jest["packages/cli-module-test-jest"]
+    l3_packages_cli_module_translations["packages/cli-module-translations"]
+    l3_packages_cli_node["packages/cli-node"]
+    l3_packages_config["packages/config"]
+    l3_packages_config_loader["packages/config-loader"]
+    l3_packages_connections["packages/connections"]
+    l3_packages_connections_node["packages/connections-node"]
+    l3_packages_core_app_api["packages/core-app-api"]
+    l3_packages_core_compat_api["packages/core-compat-api"]
+    l3_packages_core_components["packages/core-components"]
+    l3_packages_core_plugin_api["packages/core-plugin-api"]
+    l3_packages_create_app["packages/create-app"]
+    l3_packages_dev_utils["packages/dev-utils"]
+    l3_packages_e2e_test["packages/e2e-test"]
+    l3_packages_e2e_test_utils["packages/e2e-test-utils"]
+    l3_packages_errors["packages/errors"]
+    l3_packages_eslint_plugin["packages/eslint-plugin"]
+    l3_packages_filter_predicates["packages/filter-predicates"]
+    l3_packages_frontend_adapter_react_router_v6["packages/frontend-adapter-react-router-v6"]
+    l3_packages_frontend_adapter_react_router_v7["packages/frontend-adapter-react-router-v7"]
+    l3_packages_frontend_adapter_tanstack_router["packages/frontend-adapter-tanstack-router"]
+    l3_packages_frontend_app_api["packages/frontend-app-api"]
+    l3_packages_frontend_defaults["packages/frontend-defaults"]
+    l3_packages_frontend_dev_utils["packages/frontend-dev-utils"]
+    l3_packages_frontend_dynamic_feature_loader["packages/frontend-dynamic-feature-loader"]
+    l3_packages_frontend_internal["packages/frontend-internal"]
+    l3_packages_frontend_plugin_api["packages/frontend-plugin-api"]
+    l3_packages_frontend_test_utils["packages/frontend-test-utils"]
+    l3_packages_integration["packages/integration"]
+    l3_packages_integration_aws_node["packages/integration-aws-node"]
+    l3_packages_integration_react["packages/integration-react"]
+    l3_packages_module_federation_common["packages/module-federation-common"]
+    l3_packages_opaque_internal["packages/opaque-internal"]
+    l3_packages_release_manifests["packages/release-manifests"]
+    l3_packages_repo_tools["packages/repo-tools"]
+    l3_packages_scaffolder_internal["packages/scaffolder-internal"]
+    l3_packages_secrets_node_internal["packages/secrets-node-internal"]
+    l3_packages_techdocs_cli["packages/techdocs-cli"]
+    l3_packages_techdocs_cli_embedded_app["packages/techdocs-cli-embedded-app"]
+    l3_packages_test_utils["packages/test-utils"]
+    l3_packages_theme["packages/theme"]
+    l3_packages_types["packages/types"]
+    l3_packages_ui["packages/ui"]
+    l3_packages_version_bridge["packages/version-bridge"]
+    l3_packages_yarn_plugin["packages/yarn-plugin"]
+    l3_plugins["plugins"]
+  end
+  l3_packages_app -->|"sync (ts-import)"| l3_packages_catalog_model
+  l3_packages_app -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_app -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_app -->|"sync (ts-import)"| l3_packages_core_compat_api
+  l3_packages_app -->|"sync (ts-import)"| l3_packages_core_components
+  l3_packages_app -->|"sync (ts-import)"| l3_packages_frontend_app_api
+  l3_packages_app -->|"sync (ts-import)"| l3_packages_frontend_defaults
+  l3_packages_app -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_app -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_app -->|"sync (ts-import)"| l3_packages_ui
+  l3_packages_app_defaults -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_app_defaults -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_app_defaults -->|"sync (ts-import)"| l3_packages_core_components
+  l3_packages_app_defaults -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_app_defaults -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_app_defaults -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_app_defaults -->|"sync (ts-import)"| l3_packages_theme
+  l3_packages_app_example_plugin -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_app_example_plugin -->|"sync (ts-import)"| l3_packages_core_components
+  l3_packages_app_example_plugin -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_app_legacy -->|"sync (ts-import)"| l3_packages_app_defaults
+  l3_packages_app_legacy -->|"sync (ts-import)"| l3_packages_catalog_model
+  l3_packages_app_legacy -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_app_legacy -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_app_legacy -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_app_legacy -->|"sync (ts-import)"| l3_packages_core_components
+  l3_packages_app_legacy -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_app_legacy -->|"sync (ts-import)"| l3_packages_integration_react
+  l3_packages_app_legacy -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_app_legacy -->|"sync (ts-import)"| l3_packages_ui
+  l3_packages_backend -->|"sync (ts-import)"| l3_packages_backend_defaults
+  l3_packages_backend -->|"sync (ts-import)"| l3_packages_backend_plugin_api
+  l3_packages_backend -->|"sync (ts-import)"| l3_packages_catalog_model
+  l3_packages_backend -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_backend_app_api -->|"sync (ts-import)"| l3_packages_backend_internal
+  l3_packages_backend_app_api -->|"sync (ts-import)"| l3_packages_backend_plugin_api
+  l3_packages_backend_app_api -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_backend_app_api -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_backend_app_api -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_backend_app_api -->|"sync (ts-import)"| l3_packages_connections
+  l3_packages_backend_app_api -->|"sync (ts-import)"| l3_packages_connections_node
+  l3_packages_backend_app_api -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_backend_app_api -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_backend_defaults -->|"sync (ts-import)"| l3_packages_backend_app_api
+  l3_packages_backend_defaults -->|"sync (ts-import)"| l3_packages_backend_dev_utils
+  l3_packages_backend_defaults -->|"sync (ts-import)"| l3_packages_backend_plugin_api
+  l3_packages_backend_defaults -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_backend_defaults -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_backend_defaults -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_backend_defaults -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_backend_defaults -->|"sync (ts-import)"| l3_packages_config_loader
+  l3_packages_backend_defaults -->|"sync (ts-import)"| l3_packages_connections_node
+  l3_packages_backend_defaults -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_backend_defaults -->|"sync (ts-import)"| l3_packages_integration
+  l3_packages_backend_defaults -->|"sync (ts-import)"| l3_packages_integration_aws_node
+  l3_packages_backend_defaults -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_backend_dev_utils -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_backend_dynamic_feature_service -->|"sync (ts-import)"| l3_packages_backend_app_api
+  l3_packages_backend_dynamic_feature_service -->|"sync (ts-import)"| l3_packages_backend_defaults
+  l3_packages_backend_dynamic_feature_service -->|"sync (ts-import)"| l3_packages_backend_openapi_utils
+  l3_packages_backend_dynamic_feature_service -->|"sync (ts-import)"| l3_packages_backend_plugin_api
+  l3_packages_backend_dynamic_feature_service -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_backend_dynamic_feature_service -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_backend_dynamic_feature_service -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_backend_dynamic_feature_service -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_backend_dynamic_feature_service -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_backend_dynamic_feature_service -->|"sync (ts-import)"| l3_packages_config_loader
+  l3_packages_backend_dynamic_feature_service -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_backend_dynamic_feature_service -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_backend_internal -->|"sync (ts-import)"| l3_packages_backend_plugin_api
+  l3_packages_backend_internal -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_backend_internal -->|"sync (ts-import)"| l3_packages_opaque_internal
+  l3_packages_backend_openapi_utils -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_backend_openapi_utils -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_backend_openapi_utils -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_backend_openapi_utils -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_backend_plugin_api -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_backend_plugin_api -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_backend_plugin_api -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_backend_plugin_api -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_backend_plugin_api -->|"sync (ts-import)"| l3_packages_connections
+  l3_packages_backend_plugin_api -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_backend_plugin_api -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_backend_plugin_api -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_backend_test_utils -->|"sync (ts-import)"| l3_packages_backend_app_api
+  l3_packages_backend_test_utils -->|"sync (ts-import)"| l3_packages_backend_defaults
+  l3_packages_backend_test_utils -->|"sync (ts-import)"| l3_packages_backend_internal
+  l3_packages_backend_test_utils -->|"sync (ts-import)"| l3_packages_backend_plugin_api
+  l3_packages_backend_test_utils -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_backend_test_utils -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_backend_test_utils -->|"sync (ts-import)"| l3_packages_config_loader
+  l3_packages_backend_test_utils -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_backend_test_utils -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_catalog_client -->|"sync (ts-import)"| l3_packages_catalog_model
+  l3_packages_catalog_client -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_catalog_client -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_catalog_client -->|"sync (ts-import)"| l3_packages_filter_predicates
+  l3_packages_catalog_client -->|"sync (ts-import)"| l3_plugins
+  l3_packages_catalog_model -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_catalog_model -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_catalog_model -->|"sync (ts-import)"| l3_packages_opaque_internal
+  l3_packages_catalog_model -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_cli -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_cli -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_cli -->|"sync (ts-import)"| l3_packages_cli_defaults
+  l3_packages_cli -->|"sync (ts-import)"| l3_packages_cli_internal
+  l3_packages_cli -->|"sync (ts-import)"| l3_packages_cli_module_build
+  l3_packages_cli -->|"sync (ts-import)"| l3_packages_cli_module_test_jest
+  l3_packages_cli -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_common -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_common -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_actions
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_auth
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_build
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_catalog
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_config
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_github
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_info
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_lint
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_maintenance
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_migrate
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_new
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_package_manager_yarn
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_scaffolder
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_search
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_test_jest
+  l3_packages_cli_defaults -->|"sync (ts-import)"| l3_packages_cli_module_translations
+  l3_packages_cli_internal -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_internal -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_internal -->|"sync (ts-import)"| l3_packages_opaque_internal
+  l3_packages_cli_module_actions -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_actions -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_actions -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_cli_module_auth -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_cli_module_auth -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_auth -->|"sync (ts-import)"| l3_packages_cli_internal
+  l3_packages_cli_module_auth -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_auth -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_cli_module_build -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_cli_module_build -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_build -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_cli_module_build -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_build -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_cli_module_build -->|"sync (ts-import)"| l3_packages_config_loader
+  l3_packages_cli_module_build -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_cli_module_build -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_cli_module_build -->|"sync (ts-import)"| l3_packages_module_federation_common
+  l3_packages_cli_module_catalog -->|"sync (ts-import)"| l3_packages_catalog_client
+  l3_packages_cli_module_catalog -->|"sync (ts-import)"| l3_packages_catalog_model
+  l3_packages_cli_module_catalog -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_catalog -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_catalog -->|"sync (ts-import)"| l3_packages_filter_predicates
+  l3_packages_cli_module_config -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_config -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_cli_module_config -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_config -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_cli_module_config -->|"sync (ts-import)"| l3_packages_config_loader
+  l3_packages_cli_module_config -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_cli_module_github -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_github -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_cli_module_github -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_info -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_info -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_cli_module_info -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_lint -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_lint -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_cli_module_lint -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_maintenance -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_maintenance -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_cli_module_maintenance -->|"sync (ts-import)"| l3_packages_cli_internal
+  l3_packages_cli_module_maintenance -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_migrate -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_cli_module_migrate -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_migrate -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_cli_module_migrate -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_migrate -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_cli_module_migrate -->|"sync (ts-import)"| l3_packages_release_manifests
+  l3_packages_cli_module_migrate -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_backend_defaults
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_backend_plugin_api
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_catalog_client
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_catalog_model
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_cli_internal
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_core_components
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_dev_utils
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_frontend_defaults
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_frontend_dev_utils
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_frontend_test_utils
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_theme
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_packages_ui
+  l3_packages_cli_module_new -->|"sync (ts-import)"| l3_plugins
+  l3_packages_cli_module_package_manager_yarn -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_cli_module_package_manager_yarn -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_package_manager_yarn -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_cli_module_package_manager_yarn -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_package_manager_yarn -->|"sync (ts-import)"| l3_packages_release_manifests
+  l3_packages_cli_module_scaffolder -->|"sync (ts-import)"| l3_packages_catalog_client
+  l3_packages_cli_module_scaffolder -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_scaffolder -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_scaffolder -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_cli_module_search -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_search -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_search -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_cli_module_test_jest -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_test_jest -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_cli_module_test_jest -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_translations -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_module_translations -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_cli_module_translations -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_cli_module_translations -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_cli_node -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_cli_node -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_cli_node -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_cli_node -->|"sync (ts-import)"| l3_packages_cli_internal
+  l3_packages_cli_node -->|"sync (ts-import)"| l3_packages_cli_module_build
+  l3_packages_cli_node -->|"sync (ts-import)"| l3_packages_cli_module_test_jest
+  l3_packages_cli_node -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_cli_node -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_cli_node -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_config -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_config -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_config -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_config -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_config_loader -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_config_loader -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_config_loader -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_config_loader -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_config_loader -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_config_loader -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_connections -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_connections -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_connections -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_connections -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_connections_node -->|"sync (ts-import)"| l3_packages_backend_plugin_api
+  l3_packages_connections_node -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_connections_node -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_connections_node -->|"sync (ts-import)"| l3_packages_connections
+  l3_packages_connections_node -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_connections_node -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_core_app_api -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_core_app_api -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_core_app_api -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_core_app_api -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_core_app_api -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_core_app_api -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_core_app_api -->|"sync (ts-import)"| l3_packages_ui
+  l3_packages_core_app_api -->|"sync (ts-import)"| l3_packages_version_bridge
+  l3_packages_core_compat_api -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_core_compat_api -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_core_compat_api -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_core_compat_api -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_core_compat_api -->|"sync (ts-import)"| l3_packages_frontend_adapter_react_router_v6
+  l3_packages_core_compat_api -->|"sync (ts-import)"| l3_packages_frontend_internal
+  l3_packages_core_compat_api -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_core_compat_api -->|"sync (ts-import)"| l3_packages_frontend_test_utils
+  l3_packages_core_compat_api -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_core_compat_api -->|"sync (ts-import)"| l3_packages_version_bridge
+  l3_packages_core_components -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_core_components -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_core_components -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_core_components -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_core_components -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_core_components -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_core_components -->|"sync (ts-import)"| l3_packages_theme
+  l3_packages_core_components -->|"sync (ts-import)"| l3_packages_ui
+  l3_packages_core_components -->|"sync (ts-import)"| l3_packages_version_bridge
+  l3_packages_core_plugin_api -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_core_plugin_api -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_core_plugin_api -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_core_plugin_api -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_core_plugin_api -->|"sync (ts-import)"| l3_packages_frontend_test_utils
+  l3_packages_core_plugin_api -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_core_plugin_api -->|"sync (ts-import)"| l3_packages_version_bridge
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_app_defaults
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_backend_defaults
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_catalog_client
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_catalog_model
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_cli_defaults
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_core_compat_api
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_core_components
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_e2e_test_utils
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_frontend_defaults
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_frontend_test_utils
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_integration_react
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_repo_tools
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_theme
+  l3_packages_create_app -->|"sync (ts-import)"| l3_packages_ui
+  l3_packages_create_app -->|"sync (ts-import)"| l3_plugins
+  l3_packages_dev_utils -->|"sync (ts-import)"| l3_packages_app_defaults
+  l3_packages_dev_utils -->|"sync (ts-import)"| l3_packages_catalog_model
+  l3_packages_dev_utils -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_dev_utils -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_dev_utils -->|"sync (ts-import)"| l3_packages_core_components
+  l3_packages_dev_utils -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_dev_utils -->|"sync (ts-import)"| l3_packages_integration_react
+  l3_packages_dev_utils -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_dev_utils -->|"sync (ts-import)"| l3_packages_ui
+  l3_packages_e2e_test -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_e2e_test -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_e2e_test -->|"sync (ts-import)"| l3_packages_create_app
+  l3_packages_e2e_test -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_e2e_test_utils -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_e2e_test_utils -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_errors -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_errors -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_eslint_plugin -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_eslint_plugin -->|"sync (ts-import)"| l3_packages_ui
+  l3_packages_filter_predicates -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_filter_predicates -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_filter_predicates -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_filter_predicates -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_frontend_adapter_react_router_v6 -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_frontend_adapter_react_router_v6 -->|"sync (ts-import)"| l3_packages_frontend_adapter_tanstack_router
+  l3_packages_frontend_adapter_react_router_v6 -->|"sync (ts-import)"| l3_packages_frontend_internal
+  l3_packages_frontend_adapter_react_router_v6 -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_frontend_adapter_react_router_v6 -->|"sync (ts-import)"| l3_packages_frontend_test_utils
+  l3_packages_frontend_adapter_react_router_v6 -->|"sync (ts-import)"| l3_packages_ui
+  l3_packages_frontend_adapter_react_router_v7 -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_frontend_adapter_react_router_v7 -->|"sync (ts-import)"| l3_packages_frontend_adapter_react_router_v6
+  l3_packages_frontend_adapter_react_router_v7 -->|"sync (ts-import)"| l3_packages_frontend_internal
+  l3_packages_frontend_adapter_react_router_v7 -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_frontend_adapter_react_router_v7 -->|"sync (ts-import)"| l3_packages_frontend_test_utils
+  l3_packages_frontend_adapter_react_router_v7 -->|"sync (ts-import)"| l3_packages_ui
+  l3_packages_frontend_adapter_tanstack_router -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_frontend_adapter_tanstack_router -->|"sync (ts-import)"| l3_packages_frontend_internal
+  l3_packages_frontend_adapter_tanstack_router -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_frontend_adapter_tanstack_router -->|"sync (ts-import)"| l3_packages_frontend_test_utils
+  l3_packages_frontend_adapter_tanstack_router -->|"sync (ts-import)"| l3_packages_ui
+  l3_packages_frontend_app_api -->|"sync (ts-import)"| l3_packages_catalog_model
+  l3_packages_frontend_app_api -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_frontend_app_api -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_frontend_app_api -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_frontend_app_api -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_frontend_app_api -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_frontend_app_api -->|"sync (ts-import)"| l3_packages_filter_predicates
+  l3_packages_frontend_app_api -->|"sync (ts-import)"| l3_packages_frontend_internal
+  l3_packages_frontend_app_api -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_frontend_app_api -->|"sync (ts-import)"| l3_packages_frontend_test_utils
+  l3_packages_frontend_app_api -->|"sync (ts-import)"| l3_packages_opaque_internal
+  l3_packages_frontend_app_api -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_frontend_app_api -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_frontend_defaults -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_frontend_defaults -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_frontend_defaults -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_frontend_defaults -->|"sync (ts-import)"| l3_packages_core_components
+  l3_packages_frontend_defaults -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_frontend_defaults -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_frontend_defaults -->|"sync (ts-import)"| l3_packages_frontend_app_api
+  l3_packages_frontend_defaults -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_frontend_defaults -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_frontend_dev_utils -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_frontend_dev_utils -->|"sync (ts-import)"| l3_packages_frontend_defaults
+  l3_packages_frontend_dev_utils -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_frontend_dev_utils -->|"sync (ts-import)"| l3_packages_ui
+  l3_packages_frontend_dynamic_feature_loader -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_frontend_dynamic_feature_loader -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_frontend_dynamic_feature_loader -->|"sync (ts-import)"| l3_packages_frontend_defaults
+  l3_packages_frontend_dynamic_feature_loader -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_frontend_dynamic_feature_loader -->|"sync (ts-import)"| l3_packages_module_federation_common
+  l3_packages_frontend_dynamic_feature_loader -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_frontend_internal -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_frontend_internal -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_frontend_internal -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_frontend_internal -->|"sync (ts-import)"| l3_packages_filter_predicates
+  l3_packages_frontend_internal -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_frontend_internal -->|"sync (ts-import)"| l3_packages_frontend_test_utils
+  l3_packages_frontend_internal -->|"sync (ts-import)"| l3_packages_opaque_internal
+  l3_packages_frontend_internal -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_frontend_internal -->|"sync (ts-import)"| l3_packages_version_bridge
+  l3_packages_frontend_plugin_api -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_frontend_plugin_api -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_frontend_plugin_api -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_frontend_plugin_api -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_frontend_plugin_api -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_frontend_plugin_api -->|"sync (ts-import)"| l3_packages_filter_predicates
+  l3_packages_frontend_plugin_api -->|"sync (ts-import)"| l3_packages_frontend_adapter_react_router_v6
+  l3_packages_frontend_plugin_api -->|"sync (ts-import)"| l3_packages_frontend_defaults
+  l3_packages_frontend_plugin_api -->|"sync (ts-import)"| l3_packages_frontend_internal
+  l3_packages_frontend_plugin_api -->|"sync (ts-import)"| l3_packages_frontend_test_utils
+  l3_packages_frontend_plugin_api -->|"sync (ts-import)"| l3_packages_opaque_internal
+  l3_packages_frontend_plugin_api -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_frontend_plugin_api -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_frontend_plugin_api -->|"sync (ts-import)"| l3_packages_version_bridge
+  l3_packages_frontend_test_utils -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_frontend_test_utils -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_frontend_test_utils -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_frontend_test_utils -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_frontend_test_utils -->|"sync (ts-import)"| l3_packages_frontend_app_api
+  l3_packages_frontend_test_utils -->|"sync (ts-import)"| l3_packages_frontend_internal
+  l3_packages_frontend_test_utils -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_frontend_test_utils -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_frontend_test_utils -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_integration -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_integration -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_integration -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_integration -->|"sync (ts-import)"| l3_packages_config_loader
+  l3_packages_integration -->|"sync (ts-import)"| l3_packages_connections
+  l3_packages_integration -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_integration_aws_node -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_integration_aws_node -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_integration_aws_node -->|"sync (ts-import)"| l3_packages_connections
+  l3_packages_integration_aws_node -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_integration_react -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_integration_react -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_integration_react -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_integration_react -->|"sync (ts-import)"| l3_packages_dev_utils
+  l3_packages_integration_react -->|"sync (ts-import)"| l3_packages_integration
+  l3_packages_integration_react -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_integration_react -->|"sync (ts-import)"| l3_packages_ui
+  l3_packages_module_federation_common -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_module_federation_common -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_opaque_internal -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_release_manifests -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_release_manifests -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_repo_tools -->|"sync (ts-import)"| l3_packages_backend_openapi_utils
+  l3_packages_repo_tools -->|"sync (ts-import)"| l3_packages_backend_plugin_api
+  l3_packages_repo_tools -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_repo_tools -->|"sync (ts-import)"| l3_packages_catalog_model
+  l3_packages_repo_tools -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_repo_tools -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_repo_tools -->|"sync (ts-import)"| l3_packages_cli_node
+  l3_packages_repo_tools -->|"sync (ts-import)"| l3_packages_config_loader
+  l3_packages_repo_tools -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_repo_tools -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_scaffolder_internal -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_scaffolder_internal -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_scaffolder_internal -->|"sync (ts-import)"| l3_packages_opaque_internal
+  l3_packages_secrets_node_internal -->|"sync (ts-import)"| l3_packages_backend_plugin_api
+  l3_packages_secrets_node_internal -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_secrets_node_internal -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_secrets_node_internal -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_secrets_node_internal -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_techdocs_cli -->|"sync (ts-import)"| l3_packages_backend_defaults
+  l3_packages_techdocs_cli -->|"sync (ts-import)"| l3_packages_catalog_model
+  l3_packages_techdocs_cli -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_techdocs_cli -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_techdocs_cli -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_techdocs_cli_embedded_app -->|"sync (ts-import)"| l3_packages_catalog_model
+  l3_packages_techdocs_cli_embedded_app -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_techdocs_cli_embedded_app -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_techdocs_cli_embedded_app -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_techdocs_cli_embedded_app -->|"sync (ts-import)"| l3_packages_core_components
+  l3_packages_techdocs_cli_embedded_app -->|"sync (ts-import)"| l3_packages_frontend_defaults
+  l3_packages_techdocs_cli_embedded_app -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_techdocs_cli_embedded_app -->|"sync (ts-import)"| l3_packages_integration_react
+  l3_packages_techdocs_cli_embedded_app -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_packages_techdocs_cli_embedded_app -->|"sync (ts-import)"| l3_packages_ui
+  l3_packages_test_utils -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_test_utils -->|"sync (ts-import)"| l3_packages_config
+  l3_packages_test_utils -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_packages_test_utils -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_test_utils -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_test_utils -->|"sync (ts-import)"| l3_packages_theme
+  l3_packages_test_utils -->|"sync (ts-import)"| l3_packages_types
+  l3_packages_theme -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_types -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_ui -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_ui -->|"sync (ts-import)"| l3_packages_core_components
+  l3_packages_ui -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_packages_ui -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_packages_ui -->|"sync (ts-import)"| l3_packages_version_bridge
+  l3_packages_version_bridge -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_yarn_plugin -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_packages_yarn_plugin -->|"sync (ts-import)"| l3_packages_cli
+  l3_packages_yarn_plugin -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_packages_yarn_plugin -->|"sync (ts-import)"| l3_packages_errors
+  l3_packages_yarn_plugin -->|"sync (ts-import)"| l3_packages_release_manifests
+  l3_plugins -->|"sync (ts-import)"| l3_packages_app_defaults
+  l3_plugins -->|"sync (ts-import)"| l3_packages_backend_app_api
+  l3_plugins -->|"sync (ts-import)"| l3_packages_backend_defaults
+  l3_plugins -->|"sync (ts-import)"| l3_packages_backend_internal
+  l3_plugins -->|"sync (ts-import)"| l3_packages_backend_openapi_utils
+  l3_plugins -->|"sync (ts-import)"| l3_packages_backend_plugin_api
+  l3_plugins -->|"sync (ts-import)"| l3_packages_backend_test_utils
+  l3_plugins -->|"sync (ts-import)"| l3_packages_catalog_client
+  l3_plugins -->|"sync (ts-import)"| l3_packages_catalog_model
+  l3_plugins -->|"sync (ts-import)"| l3_packages_cli
+  l3_plugins -->|"sync (ts-import)"| l3_packages_cli_common
+  l3_plugins -->|"sync (ts-import)"| l3_packages_config
+  l3_plugins -->|"sync (ts-import)"| l3_packages_config_loader
+  l3_plugins -->|"sync (ts-import)"| l3_packages_connections
+  l3_plugins -->|"sync (ts-import)"| l3_packages_core_app_api
+  l3_plugins -->|"sync (ts-import)"| l3_packages_core_compat_api
+  l3_plugins -->|"sync (ts-import)"| l3_packages_core_components
+  l3_plugins -->|"sync (ts-import)"| l3_packages_core_plugin_api
+  l3_plugins -->|"sync (ts-import)"| l3_packages_dev_utils
+  l3_plugins -->|"sync (ts-import)"| l3_packages_errors
+  l3_plugins -->|"sync (ts-import)"| l3_packages_filter_predicates
+  l3_plugins -->|"sync (ts-import)"| l3_packages_frontend_adapter_react_router_v6
+  l3_plugins -->|"sync (ts-import)"| l3_packages_frontend_app_api
+  l3_plugins -->|"sync (ts-import)"| l3_packages_frontend_defaults
+  l3_plugins -->|"sync (ts-import)"| l3_packages_frontend_dev_utils
+  l3_plugins -->|"sync (ts-import)"| l3_packages_frontend_internal
+  l3_plugins -->|"sync (ts-import)"| l3_packages_frontend_plugin_api
+  l3_plugins -->|"sync (ts-import)"| l3_packages_frontend_test_utils
+  l3_plugins -->|"sync (ts-import)"| l3_packages_integration
+  l3_plugins -->|"sync (ts-import)"| l3_packages_integration_aws_node
+  l3_plugins -->|"sync (ts-import)"| l3_packages_integration_react
+  l3_plugins -->|"sync (ts-import)"| l3_packages_scaffolder_internal
+  l3_plugins -->|"sync (ts-import)"| l3_packages_test_utils
+  l3_plugins -->|"sync (ts-import)"| l3_packages_theme
+  l3_plugins -->|"sync (ts-import)"| l3_packages_types
+  l3_plugins -->|"sync (ts-import)"| l3_packages_ui
+  l3_plugins -->|"sync (ts-import)"| l3_packages_version_bridge

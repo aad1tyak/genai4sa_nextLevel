@@ -1,0 +1,567 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "repo": "dvmhmdsd/doc-assistant",
+    "commit_sha": "912449f",
+    "branch": "main",
+    "stars": 0,
+    "stars_source": "github_api",
+    "track_b_populated": false,
+    "compose_files_found": [
+      "docker-compose.yml"
+    ],
+    "compose_files_used": [
+      "docker-compose.yml"
+    ],
+    "runtime_files_found": [
+      "docker-compose.yml",
+      "frontend/package.json",
+      "src/api/app.py"
+    ],
+    "adr_files_found": 6
+  },
+  "topology": {
+    "nodes": [
+      {
+        "id": "l2:app",
+        "level": "L2",
+        "kind": "Service",
+        "roles": [
+          "Service",
+          "Runtime",
+          "Backend"
+        ],
+        "name": "app",
+        "responsibility": "image=doc-assistant:dev; build=.; Runtime process detected from src/api/app.py: FastAPI entrypoint present",
+        "ports": [
+          "${APP_HOST_PORT:-8000}:8000"
+        ],
+        "source_file": "docker-compose.yml, src/api/app.py",
+        "choice_tag": null
+      },
+      {
+        "id": "l2:frontend-dev",
+        "level": "L2",
+        "kind": "Service",
+        "roles": [
+          "Service",
+          "Runtime",
+          "Frontend"
+        ],
+        "name": "frontend-dev",
+        "responsibility": "image=doc-assistant-frontend:dev; build=./frontend; Runtime process detected from frontend/package.json: dev = vite",
+        "ports": [
+          "5173:5173"
+        ],
+        "source_file": "docker-compose.yml, frontend/package.json",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:api",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:app",
+        "roles": [
+          "API/Views"
+        ],
+        "name": "api",
+        "responsibility": "Python module (API/Views; 10 .py files)",
+        "source_file": "src/api",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:chunker",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:app",
+        "roles": [],
+        "name": "chunker",
+        "responsibility": "Python module (Core logic; 2 .py files)",
+        "source_file": "src/chunker",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:embeddings",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:app",
+        "roles": [],
+        "name": "embeddings",
+        "responsibility": "Python module (Core logic; 5 .py files)",
+        "source_file": "src/embeddings",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:history",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:app",
+        "roles": [],
+        "name": "history",
+        "responsibility": "Python module (Core logic; 3 .py files)",
+        "source_file": "src/history",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:llm",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:app",
+        "roles": [],
+        "name": "llm",
+        "responsibility": "Python module (Core logic; 6 .py files)",
+        "source_file": "src/llm",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:observability",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:app",
+        "roles": [],
+        "name": "observability",
+        "responsibility": "Python module (Core logic; 3 .py files)",
+        "source_file": "src/observability",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:parsers",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:app",
+        "roles": [],
+        "name": "parsers",
+        "responsibility": "Python module (Core logic; 5 .py files)",
+        "source_file": "src/parsers",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:services",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:app",
+        "roles": [],
+        "name": "services",
+        "responsibility": "Python module (Core logic; 5 .py files)",
+        "source_file": "src/services",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:vector-store",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:app",
+        "roles": [],
+        "name": "vector_store",
+        "responsibility": "Python module (Core logic; 3 .py files)",
+        "source_file": "src/vector_store",
+        "choice_tag": null
+      }
+    ],
+    "edges": [
+      {
+        "src": "l2:frontend-dev",
+        "dst": "l2:app",
+        "level": "L2",
+        "pattern": "sync",
+        "protocol": "compose-depends_on",
+        "source_file": "docker-compose.yml",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:api",
+        "dst": "l3:chunker",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:api",
+        "dst": "l3:embeddings",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:api",
+        "dst": "l3:history",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 3,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:api",
+        "dst": "l3:llm",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:api",
+        "dst": "l3:observability",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:api",
+        "dst": "l3:services",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 5,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:api",
+        "dst": "l3:vector-store",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:chunker",
+        "dst": "l3:parsers",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:llm",
+        "dst": "l3:api",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:llm",
+        "dst": "l3:observability",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:parsers",
+        "dst": "l3:api",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:services",
+        "dst": "l3:api",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 3,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:services",
+        "dst": "l3:chunker",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:services",
+        "dst": "l3:embeddings",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:services",
+        "dst": "l3:history",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:services",
+        "dst": "l3:llm",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:services",
+        "dst": "l3:observability",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:services",
+        "dst": "l3:parsers",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:services",
+        "dst": "l3:vector-store",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 3,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "ADR-001",
+      "source_file": "docs/adr/0001-bespoke-rag-pipeline.md",
+      "title": "ADR 0001: Bespoke RAG Pipeline (no LangChain / LlamaIndex / Haystack)",
+      "status": "Accepted",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-05-16",
+      "git_last_modified_date": "2026-05-16",
+      "kruchten_class": null,
+      "epitome": "Build the retrieval pipeline ourselves, layer by layer, against explicit",
+      "rationale": "The Doc Assistant is, at its heart, a teaching artifact. The project\nbrief state that the codebase should *demonstrate*\nObject-Oriented design and patterns (Strategy, Factory, Repository,\nFacade) clearly enough for a reviewer to walk it end to end. That goal\nsits next to a working product requirement (upload PDF/DOCX, ask\nquestions, get streamed answers grounded in the document with\ncitations).\n\nWe could have inherited a lot of these abstractions from an existing\nframework. We chose not to.",
+      "consequences_or_risk": "**Positive.** The codebase is auditable. Every step of ingestion and\nretrieval lives in a small module that does one thing. Swapping a\nprovider is a class plus a factory branch plus a test. There is no\nupstream API churn to chase. Reviewers can read top-down without\nlearning a framework first.\n\n**Negative.** We pay for that clarity by writing things the frameworks\nbundle: our own bounded-retry policy (`src/llm/retry.py`), our own\nSSE framing, our own chunker with token-aware windowing, our own prompt\ncomposer, our own session registry. None are large, but together they\nare meaningful surface a",
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": "**LangChain.** Fastest path to a working demo. Rich integrations for\nevery embedding store, every LLM provider, every retriever variant.\nRejected because (a) it hides exactly the layering this project is\nsupposed to *showcase*, (b) it churns aggressively across minor versions\n(public APIs renamed multiple times per quarter), and (c) it drags a\nheavy transitive dependency tree that contradicts the constitution's\n\"minimal dependency footprint\" rule.\n\n**LlamaIndex.** Narrower than LangChain and arguably better at the\n\"index over documents\" problem. Rejected for the same demo-the-patterns\nreason: ",
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Status",
+        "Context",
+        "Decision",
+        "Alternatives Considered",
+        "Consequences",
+        "References"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-002",
+      "source_file": "docs/adr/0002-fastapi-backend-choice.md",
+      "title": "ADR 0002: Python + FastAPI for the Backend",
+      "status": "Accepted",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-05-16",
+      "git_last_modified_date": "2026-05-16",
+      "kruchten_class": null,
+      "epitome": "Python 3.11+ with FastAPI for the entire backend. ASGI server:",
+      "rationale": "The backend has to do four things well:\n\n1. Stream LLM token deltas to a browser SSE client (FR-006, SC-002).\n2. Run an interface-driven, layered codebase that demonstrates OOP\n   patterns clearly (Constitution Principle I).\n3. Speak fluently to the RAG ecosystem \u2014 embeddings, vector store,\n   document parsers, LLM SDKs.\n4. Be runnable as a single Docker image with no separate database\n   service (FR-013, SC-008).\n\nThis ADR exists because the choice is significant enough that a reviewer asked \"why not NestJS or Fastify?\" \u2014 and the answer deserves to be in writing.",
+      "consequences_or_risk": "**Positive.** The RAG library ecosystem (PyMuPDF, python-docx,\nchromadb, sentence-transformers, tiktoken, anthropic, openai) is all\nfirst-class Python. Async-by-default means streaming endpoints are\ntrivial \u2014 `StreamingResponse` with an `async for` source generator\njust works. Pydantic gives us request validation, OpenAPI schema\ngeneration, and Settings-driven config in one cohesive surface.\n`Depends()` composes with our factory pattern without needing a DI\ncontainer library.\n\n**Negative.** Two-language stack with the React/Tailwind client: a\ndeveloper needs to be fluent in Python and TypeScri",
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": "**NestJS (Node + TypeScript).** Strong OOP framework (decorators,\nreal DI container) and would unify language with the React client.\nRejected because the RAG ecosystem is materially thinner on Node:\n`@xenova/transformers` is impressive but lags HuggingFace's Python\nimplementations; the official `chromadb` JS client is younger;\nPyMuPDF / python-docx have no first-class equivalents. We would end\nup either using lower-quality libs OR shelling out to Python anyway.\nNet effect: more glue, less leverage.\n\n**Fastify (Node + TypeScript).** Fast, minimal, mature streaming\nsupport. No built-in DI \u2014 we w",
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Status",
+        "Context",
+        "Decision",
+        "Alternatives Considered",
+        "Consequences",
+        "References"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-003",
+      "source_file": "docs/adr/0003-chromadb-as-vector-store.md",
+      "title": "ADR 0003: ChromaDB as the Vector Store",
+      "status": "Accepted",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-05-16",
+      "git_last_modified_date": "2026-05-16",
+      "kruchten_class": null,
+      "epitome": "Use ChromaDB, file-backed via `chromadb.PersistentClient`, with one",
+      "rationale": "The product needs a vector store that:\n\n- requires **no separate service** to keep `docker compose up` a single\n  image (FR-013, SC-008);\n- supports **metadata fields** so each chunk carries its `chunk_id`,\n  `document_id`, page number (PDF) or section path (DOCX), and char\n  range \u2014 required by FR-007a's citation contract;\n- supports **per-session partitioning** so a query in session A can\n  never return chunks stored in session B (FR-018);\n- supports **clean deletion** of a session's data on explicit\n  `/session/end` (FR-019).\n\nIt must also be embarrassingly easy to operate. v1 runs on a sin",
+      "consequences_or_risk": "**Positive.** Zero ops overhead (no second container, no port to\nexpose, no daemon to monitor). Metadata travels with vectors, so\ncitations can be reconstructed from a search result without a second\nlookup. Per-session collections give us atomic, O(1) purge on\n`/session/end`. The Python client is the most mature Chroma surface.\n\n**Negative.** Chroma's API has drifted across the 0.x series \u2014 we pin\n`>= 0.4.0` so `PersistentClient` and `get_or_create_collection(metadata=...)`\nbehave as documented. Recall is lower than purpose-built vector DBs at\nextreme scale (single-machine deployment in v1 mak",
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": "**FAISS.** Fast, in-process, mature. Rejected because it has no\nfirst-class metadata storage and no persistence semantics \u2014 we would\nhave to bolt both on, and we would still own the per-session\npartitioning.\n\n**Qdrant / Weaviate.** Both excellent purpose-built vector databases.\nBoth require running a separate service (or embedding the engine into\nthe process, which neither does well for small deployments). They\ncontradict FR-013's \"no separately managed external database service\"\nconstraint.\n\n**SQLite + `sqlite-vss` extension.** Tempting because SQLite is\nubiquitous. Rejected because the exten",
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Status",
+        "Context",
+        "Decision",
+        "Alternatives Considered",
+        "Consequences",
+        "References"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-004",
+      "source_file": "docs/adr/0004-pdf-docx-parser-choices.md",
+      "title": "ADR 0004: PDF and DOCX Parser Choices (PyMuPDF + python-docx)",
+      "status": "Accepted",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-05-16",
+      "git_last_modified_date": "2026-05-16",
+      "kruchten_class": null,
+      "epitome": "Use **PyMuPDF (`fitz`)** for PDF and **`python-docx`** for DOCX.",
+      "rationale": "Legal-tech reviewers (the primary user) upload contracts as PDF or\nDOCX. The assistant must:\n\n- extract text faithfully enough to support natural-language QA;\n- emit a **page number** for PDF chunks and a **section path** for\n  DOCX chunks so each citation has a human-readable locator (FR-007a);\n- complete ingestion of a 50-page PDF in under 30 seconds on\n  laptop-class hardware (SC-001);\n- stay aligned with the constitution's \"minimal dependency footprint\"\n  rule \u2014 every new runtime dep needs a rationale.\n\nThe parsers are the Strategy implementations behind the\n`DocumentParser` ABC defined in",
+      "consequences_or_risk": "**Positive.** PyMuPDF is C-backed and consistently the fastest pure-text\nextractor among popular open-source choices \u2014 well inside the 30-second\nSC-001 budget for a 50-page PDF. We get page numbers for free (no\nheuristics), so the PDF citation locator `\"page N\"` is exact.\n`python-docx` is dependency-free Python and ergonomic; the heading-stack\nsection_path is computed in a few lines and gives DOCX citations real\ninformation (\"Agreement > Article 5 > \u00a72\") instead of useless\nordinals.\n\n**Negative.** Scan-only PDFs are not supported \u2014 we return an empty\nextraction and surface `EmptyDocumentError`",
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": "**`pdfminer.six`.** Pure Python, robust, well documented. Rejected\nbecause it is materially slower than PyMuPDF on every PDF in our test\nfixtures, and its locator helpers are thinner.\n\n**`pdfplumber`.** Built on top of pdfminer; nicer high-level API and\ntable-extraction helpers. Slower than PyMuPDF. We do not need\nstructured table extraction in v1 \u2014 body text plus a locator is\nenough.\n\n**`unstructured` / `docling`.** Capable but heavyweight. Each pulls\nmultiple model files, OCR engines, and (for `docling`) PyTorch. They\ncontradict the minimal-deps rule and would make ingestion downloads\ndomina",
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Status",
+        "Context",
+        "Decision",
+        "Alternatives Considered",
+        "Consequences",
+        "References"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-005",
+      "source_file": "docs/adr/0005-swappable-llm-embedding-providers.md",
+      "title": "ADR 0005: Swappable LLM and Embedding Providers via Config Only",
+      "status": "Accepted",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-05-16",
+      "git_last_modified_date": "2026-05-16",
+      "kruchten_class": null,
+      "epitome": "Two abstract base classes:",
+      "rationale": "FR-010 mandates that the operator can swap the AI text-generation\nprovider and the embedding provider by editing `.env` and restarting \u2014\nno source code edits, no rebuild beyond restart. SC-005 makes that a\nverifiable acceptance criterion: any pair `(LLM_PROVIDER,\nEMBEDDING_PROVIDER) \u2208 {anthropic, openai} \u00d7 {local, openai}` must pass\nthe same upload + ask flow.\n\nConstitution Principle V (Configuration-Driven Extensibility)\nreinforces this: every tunable comes from a single config surface\n(`src/config.py:Settings`), and a new provider is added by implementing\nthe relevant interface plus a factor",
+      "consequences_or_risk": "**Positive.** SC-005 is verifiable from a four-cell test matrix in\n`tests/integration/test_provider_swap.py` (deferred to a follow-up\nintegration commit). The contract tests\n(`tests/contract/test_llm_contract.py`,\n`tests/contract/test_embedding_contract.py`) run against both impls\nthrough the same suite, so any new provider must pass them too.\nAdding a future provider (Bedrock, Mistral, a private endpoint) is a\nnew file plus a factory branch plus a contract-test parameter \u2014 and\nzero edits in the service layer.\n\n**Negative.** The interfaces must stay narrow enough that every\nprovider can implem",
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": "**Provider-agnostic libraries (e.g. LiteLLM).** Solves the same\nproblem with one line of import. Rejected because (a) it defeats the\npoint of demonstrating the Strategy + Factory patterns that the project\nexists to showcase, (b) it adds an abstraction we do not control and\ncannot audit, and (c) provider behaviour differences (streaming\nsemantics, citation conventions, system-prompt handling) are exactly\nthe things we want explicit in our own contract.\n\n**Hard-coding Anthropic only.** Simplest implementation. Fails FR-010\noutright and removes the safety net against single-provider risk\n(cost, o",
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Status",
+        "Context",
+        "Decision",
+        "Alternatives Considered",
+        "Consequences",
+        "References"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-006",
+      "source_file": "docs/adr/0006-sse-streaming-approach.md",
+      "title": "ADR 0006: Server-Sent Events (SSE) for /ask Streaming",
+      "status": "Accepted",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-05-16",
+      "git_last_modified_date": "2026-05-17",
+      "kruchten_class": null,
+      "epitome": "Server-Sent Events over HTTP, served by FastAPI's",
+      "rationale": "`/ask` must stream LLM token deltas to the browser as they arrive\n(FR-006). The first visible token must reach the user within 2 s in\n95% of attempts (SC-002). The transport must:\n\n- be **unidirectional** (server \u2192 client) \u2014 we never need\n  client\u2192server messages within a stream;\n- support **multiple event types** so the client can distinguish a\n  token delta, a citations payload, the end of the stream, and an\n  error frame;\n- have **native browser support** without ad-hoc framing libraries\n  (the React/Tailwind SPA in feature 002 is the primary consumer);\n- be **trivial to test** \u2014 an integra",
+      "consequences_or_risk": "**Positive.** Native `EventSource` works in every modern browser; the\nReact client uses `fetch` + `ReadableStream` instead (chosen for\ncancellation control via `AbortController` \u2014 see feature 002).\nTesting is trivial: `httpx.AsyncClient.stream` exposes the\nraw response body line by line, and the `__anext__` /\n`async for` shape of the QA service maps 1:1 to the wire format. The\nexplicit `error` frame keeps FR-011 honest \u2014 failures are visible in\nthe transcript, not invisible disconnections.\n\n**Negative.** `EventSource` cannot set request headers, so the SPA\nuses `fetch` + `ReadableStream` inste",
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": "**WebSockets.** Bidirectional, framed, with reconnection helpers in\nevery major framework. Rejected because the bidirectional channel is\nunnecessary for our one-way token stream, the handshake adds latency,\nand reconnection-state management has no payoff for our model. SSE\ngets the same job done with less surface area.\n\n**HTTP chunked transfer with a custom delimiter.** Works. Forces us to\nreinvent event-type framing, error semantics, and parsing helpers that\nSSE already standardises. The browser-native `EventSource` becomes\nuseless. Rejected.\n\n**gRPC streaming.** Excellent for service-to-serv",
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Status",
+        "Context",
+        "Decision",
+        "Alternatives Considered",
+        "Consequences",
+        "References"
+      ],
+      "choice_tag": null
+    }
+  ],
+  "drivers": [],
+  "traceability": []
+}

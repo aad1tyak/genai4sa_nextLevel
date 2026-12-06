@@ -1,0 +1,76 @@
+flowchart LR
+  subgraph L2["C4 Level 2: Containers and Runtime Processes"]
+    l2_db["db\n[Datastore]"]
+    l2_stackn_base["stackn-base\n[Service]"]
+    l2_stackn_profiling["stackn-profiling\n[Service]"]
+    l2_studio["studio\n[Service]"]
+    l2_redis["redis\n[Queue]"]
+    l2_rabbit["rabbit\n[Queue]"]
+    l2_celery_worker["celery-worker\n[Service]"]
+    l2_celery_beat["celery-beat\n[Service]"]
+    l2_event_listener["event-listener\n[Service]"]
+    l2_unit_tests["unit-tests\n[Service]"]
+    l2_ui_tests["ui-tests\n[Service]"]
+    l2_backend["backend\n[Service]"]
+  end
+  subgraph L3["C4 Level 3: Python Modules"]
+    l3_api["api"]
+    l3_apps["apps"]
+    l3_common["common"]
+    l3_doi_minting["doi_minting"]
+    l3_models["models"]
+    l3_portal["portal"]
+    l3_projects["projects"]
+    l3_studio["studio"]
+  end
+  l2_stackn_profiling -->|"sync (compose-depends_on)"| l2_stackn_base
+  l2_studio -->|"rw (compose-depends_on)"| l2_db
+  l2_celery_worker -->|"rw (compose-depends_on)"| l2_db
+  l2_celery_worker -->|"sync (compose-depends_on)"| l2_studio
+  l2_celery_worker -->|"async (compose-depends_on)"| l2_rabbit
+  l2_celery_worker -->|"async (compose-depends_on)"| l2_redis
+  l2_celery_beat -->|"rw (compose-depends_on)"| l2_db
+  l2_celery_beat -->|"sync (compose-depends_on)"| l2_studio
+  l2_celery_beat -->|"async (compose-depends_on)"| l2_rabbit
+  l2_celery_beat -->|"async (compose-depends_on)"| l2_redis
+  l2_event_listener -->|"sync (compose-depends_on)"| l2_studio
+  l2_backend -->|"rw (settings-databases)"| l2_db
+  l2_backend -->|"async (settings-celery-broker)"| l2_redis
+  l2_celery_worker -->|"rw (settings-databases)"| l2_db
+  l2_celery_worker -->|"async (settings-celery-broker)"| l2_redis
+  l3_api -->|"async (celery-task-signal)"| l3_apps
+  l3_api -->|"sync (python-import)"| l3_common
+  l3_api -->|"sync (python-import)"| l3_doi_minting
+  l3_api -->|"sync (python-import)"| l3_models
+  l3_api -->|"sync (python-import)"| l3_portal
+  l3_api -->|"async (celery-task-signal)"| l3_projects
+  l3_api -->|"sync (python-import)"| l3_studio
+  l3_apps -->|"async (celery-task-import)"| l3_api
+  l3_apps -->|"async (celery-task-import)"| l3_common
+  l3_apps -->|"sync (python-import)"| l3_doi_minting
+  l3_apps -->|"async (celery-task-import)"| l3_models
+  l3_apps -->|"sync (python-import)"| l3_portal
+  l3_apps -->|"sync (python-import)"| l3_projects
+  l3_apps -->|"async (celery-task-import)"| l3_studio
+  l3_common -->|"sync (python-import)"| l3_apps
+  l3_common -->|"async (celery-task-import)"| l3_models
+  l3_common -->|"async (celery-task-signal)"| l3_projects
+  l3_common -->|"async (celery-task-import)"| l3_studio
+  l3_doi_minting -->|"sync (python-import)"| l3_apps
+  l3_doi_minting -->|"sync (python-import)"| l3_models
+  l3_doi_minting -->|"sync (python-import)"| l3_studio
+  l3_models -->|"sync (python-import)"| l3_apps
+  l3_models -->|"sync (python-import)"| l3_studio
+  l3_portal -->|"sync (python-import)"| l3_apps
+  l3_portal -->|"async (celery-task-signal)"| l3_common
+  l3_portal -->|"async (celery-task-import)"| l3_models
+  l3_portal -->|"sync (python-import)"| l3_projects
+  l3_portal -->|"async (celery-task-import)"| l3_studio
+  l3_projects -->|"async (celery-task-import)"| l3_apps
+  l3_projects -->|"async (celery-task-signal)"| l3_common
+  l3_projects -->|"async (celery-task-import)"| l3_models
+  l3_projects -->|"async (celery-task-import)"| l3_studio
+  l3_studio -->|"sync (python-import)"| l3_apps
+  l3_studio -->|"async (celery-task-import)"| l3_common
+  l3_studio -->|"sync (python-import)"| l3_models
+  l3_studio -->|"sync (python-import)"| l3_projects

@@ -1,0 +1,665 @@
+{
+  "schema_version": "0.1-draft",
+  "metadata": {
+    "repo": "cherryaugusta/agentic-compliance-auditor",
+    "commit_sha": "b737ee4",
+    "branch": "main",
+    "stars": 0,
+    "compose_files_found": [
+      "docker-compose.yml"
+    ],
+    "adr_files_found": 5
+  },
+  "topology": {
+    "nodes": [
+      {
+        "id": "L2-N01",
+        "level": "L2",
+        "kind": "Datastore",
+        "name": "db",
+        "responsibility": "image=pgvector/pgvector:pg16",
+        "ports": [
+          "55432:5432"
+        ],
+        "source_file": "docker-compose.yml",
+        "choice_tag": null
+      },
+      {
+        "id": "L2-N02",
+        "level": "L2",
+        "kind": "Queue",
+        "name": "redis",
+        "responsibility": "image=redis:7",
+        "ports": [
+          "6379:6379"
+        ],
+        "source_file": "docker-compose.yml",
+        "choice_tag": null
+      },
+      {
+        "id": "L3-N01",
+        "level": "L3",
+        "kind": "Service",
+        "name": "accounts",
+        "responsibility": "Python module (API/Views, Data Models; 6 .py files)",
+        "source_file": "backend/apps/accounts",
+        "choice_tag": null
+      },
+      {
+        "id": "L3-N02",
+        "level": "L3",
+        "kind": "Service",
+        "name": "audits",
+        "responsibility": "Python module (API/Views, Data Models; 8 .py files)",
+        "source_file": "backend/apps/audits",
+        "choice_tag": null
+      },
+      {
+        "id": "L3-N03",
+        "level": "L3",
+        "kind": "Service",
+        "name": "comparisons",
+        "responsibility": "Python module (API/Views, Data Models, Async Tasks; 10 .py files)",
+        "source_file": "backend/apps/comparisons",
+        "choice_tag": null
+      },
+      {
+        "id": "L3-N04",
+        "level": "L3",
+        "kind": "Service",
+        "name": "config",
+        "responsibility": "Python module (Core logic; 9 .py files)",
+        "source_file": "backend/config",
+        "choice_tag": null
+      },
+      {
+        "id": "L3-N05",
+        "level": "L3",
+        "kind": "Service",
+        "name": "core",
+        "responsibility": "Python module (API/Views, Data Models; 7 .py files)",
+        "source_file": "backend/apps/core",
+        "choice_tag": null
+      },
+      {
+        "id": "L3-N06",
+        "level": "L3",
+        "kind": "Service",
+        "name": "documents",
+        "responsibility": "Python module (API/Views, Data Models, Async Tasks; 9 .py files)",
+        "source_file": "backend/apps/documents",
+        "choice_tag": null
+      },
+      {
+        "id": "L3-N07",
+        "level": "L3",
+        "kind": "Service",
+        "name": "evals",
+        "responsibility": "Python module (API/Views, Data Models; 8 .py files)",
+        "source_file": "backend/apps/evals",
+        "choice_tag": null
+      },
+      {
+        "id": "L3-N08",
+        "level": "L3",
+        "kind": "Service",
+        "name": "findings",
+        "responsibility": "Python module (API/Views, Data Models; 8 .py files)",
+        "source_file": "backend/apps/findings",
+        "choice_tag": null
+      },
+      {
+        "id": "L3-N09",
+        "level": "L3",
+        "kind": "Service",
+        "name": "health",
+        "responsibility": "Python module (API/Views, Data Models; 7 .py files)",
+        "source_file": "backend/apps/health",
+        "choice_tag": null
+      },
+      {
+        "id": "L3-N10",
+        "level": "L3",
+        "kind": "Service",
+        "name": "lineage",
+        "responsibility": "Python module (API/Views, Data Models; 8 .py files)",
+        "source_file": "backend/apps/lineage",
+        "choice_tag": null
+      },
+      {
+        "id": "L3-N11",
+        "level": "L3",
+        "kind": "Service",
+        "name": "observability",
+        "responsibility": "Python module (API/Views, Data Models; 6 .py files)",
+        "source_file": "backend/apps/observability",
+        "choice_tag": null
+      },
+      {
+        "id": "L3-N12",
+        "level": "L3",
+        "kind": "Service",
+        "name": "reviews",
+        "responsibility": "Python module (API/Views, Data Models; 8 .py files)",
+        "source_file": "backend/apps/reviews",
+        "choice_tag": null
+      },
+      {
+        "id": "L3-N13",
+        "level": "L3",
+        "kind": "Service",
+        "name": "sectioning",
+        "responsibility": "Python module (API/Views, Data Models; 6 .py files)",
+        "source_file": "backend/apps/sectioning",
+        "choice_tag": null
+      },
+      {
+        "id": "L3-N14",
+        "level": "L3",
+        "kind": "Service",
+        "name": "statements",
+        "responsibility": "Python module (API/Views, Data Models; 6 .py files)",
+        "source_file": "backend/apps/statements",
+        "choice_tag": null
+      }
+    ],
+    "edges": [
+      {
+        "src": "L3-N02",
+        "dst": "L3-N05",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N03",
+        "dst": "L3-N02",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N03",
+        "dst": "L3-N05",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N03",
+        "dst": "L3-N06",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N03",
+        "dst": "L3-N08",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N03",
+        "dst": "L3-N11",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N03",
+        "dst": "L3-N12",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N03",
+        "dst": "L3-N14",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N04",
+        "dst": "L3-N11",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N06",
+        "dst": "L3-N02",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N06",
+        "dst": "L3-N05",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N06",
+        "dst": "L3-N10",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N06",
+        "dst": "L3-N14",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N07",
+        "dst": "L3-N05",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N08",
+        "dst": "L3-N03",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N08",
+        "dst": "L3-N05",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N08",
+        "dst": "L3-N06",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N08",
+        "dst": "L3-N11",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N08",
+        "dst": "L3-N14",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N10",
+        "dst": "L3-N05",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N10",
+        "dst": "L3-N06",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N11",
+        "dst": "L3-N03",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N11",
+        "dst": "L3-N05",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N11",
+        "dst": "L3-N06",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N11",
+        "dst": "L3-N07",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N11",
+        "dst": "L3-N08",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N11",
+        "dst": "L3-N12",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N12",
+        "dst": "L3-N02",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N12",
+        "dst": "L3-N05",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N12",
+        "dst": "L3-N08",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N14",
+        "dst": "L3-N05",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "L3-N14",
+        "dst": "L3-N06",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "ADR-001",
+      "source_file": "docs/adr/0001-modular-monolith.md",
+      "title": "ADR 0001: Modular Monolith",
+      "status": "Accepted",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "git_created_date": "2026-03-31",
+      "git_last_modified_date": "2026-03-31",
+      "kruchten_class": null,
+      "epitome": "The system will be implemented as a modular monolith.",
+      "rationale": "The system needs to support document ingestion, lineage management, statement extraction, comparison runs, findings, reviews, audit logging, evaluation, and observability. These are distinct business concerns, but the initial delivery target is a local, inspectable v1 with seeded workflows, reproducible tests, and simple deployment.\n\nA distributed multi-service architecture would increase operational complexity before the workflow itself is stable.",
+      "consequences_or_risk": "- simpler local development\n- simpler debugging\n- single deployment unit for application code\n- easy transaction boundaries\n- straightforward seeded demo workflows\n- lower operational overhead\n- clear domain separation without distributed-system complexity\n\n\n- all backend domains deploy together\n- scaling boundaries are logical rather than physically isolated\n- strong internal discipline is required to preserve module boundaries\n- future extraction of services would require deliberate refactoring",
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Status",
+        "Context",
+        "Decision",
+        "Consequences",
+        "Positive",
+        "Negative",
+        "Notes"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-002",
+      "source_file": "docs/adr/0002-postgresql-primary-store.md",
+      "title": "ADR 0002: PostgreSQL as Primary Store",
+      "status": "Accepted",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "git_created_date": "2026-03-31",
+      "git_last_modified_date": "2026-03-31",
+      "kruchten_class": null,
+      "epitome": "PostgreSQL will be the primary system of record.",
+      "rationale": "The system must persist structured domain records with strong relational links across documents, sections, statements, lineage, comparison runs, findings, review tasks, audit events, eval runs, and observability logs.\n\nThe data model is highly relational and requires durable transactional integrity.",
+      "consequences_or_risk": "- strong relational modeling\n- durable transactional behavior\n- mature Django integration\n- good support for queryable audit workflows\n- extension support through `pgvector`\n- clean fit for seeded local infrastructure in Docker Compose\n\n\n- document-heavy workloads still require application-level parsing and transformation\n- vector support remains limited compared with specialized retrieval platforms\n- larger-scale analytical workloads may later require additional read models or warehouse patterns",
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Status",
+        "Context",
+        "Decision",
+        "Consequences",
+        "Positive",
+        "Negative",
+        "Notes"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-003",
+      "source_file": "docs/adr/0003-structured-control-statements.md",
+      "title": "ADR 0003: Structured Control Statements as Comparison Substrate",
+      "status": "Accepted",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "git_created_date": "2026-03-31",
+      "git_last_modified_date": "2026-03-31",
+      "kruchten_class": null,
+      "epitome": "The system will extract normalized control statements from document sections and use those statements as the primary comparison substrate.",
+      "rationale": "Direct comparison of full documents is noisy and hard to audit. Policy documents contain formatting differences, narrative context, and procedural wording that may obscure the actual control obligations being compared.\n\nThe system needs a narrower, inspectable representation for contradiction detection.",
+      "consequences_or_risk": "- comparison logic becomes more focused\n- findings can point to structured evidence\n- rules can operate over normalized fields\n- extraction and comparison are easier to test independently\n- future semantic enhancements have a stable substrate\n\n\n- extraction quality constrains downstream comparison quality\n- some nuance in full-document context may be compressed\n- v1 statement extraction remains intentionally narrow",
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Status",
+        "Context",
+        "Decision",
+        "Consequences",
+        "Positive",
+        "Negative",
+        "Notes"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-004",
+      "source_file": "docs/adr/0004-rules-first-ai-assisted.md",
+      "title": "ADR 0004: Rules-First, AI-Assisted Workflow",
+      "status": "Accepted",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "git_created_date": "2026-03-31",
+      "git_last_modified_date": "2026-03-31",
+      "kruchten_class": null,
+      "epitome": "The system will be rules-first and AI-assisted.",
+      "rationale": "The system needs to detect contradictions and drift in a way that remains testable, reproducible, and explainable. AI can help with extraction, summarization, and observability, but relying on probabilistic outputs as the sole source of truth would make the workflow harder to audit and harder to trust.",
+      "consequences_or_risk": "- core workflow remains reproducible\n- tests can verify contradiction behavior deterministically\n- degraded mode becomes practical and honest\n- findings remain easier to explain and defend\n- AI can still add value without being the control authority\n\n\n- the workflow may detect fewer nuanced contradictions than a more model-heavy system\n- some language variation may require future rule expansion\n- assistive outputs still require prompt and schema governance",
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Status",
+        "Context",
+        "Decision",
+        "Consequences",
+        "Positive",
+        "Negative",
+        "Notes"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-005",
+      "source_file": "docs/adr/0005-version-lineage-first.md",
+      "title": "ADR 0005: Version Lineage First",
+      "status": "Accepted",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "git_created_date": "2026-03-31",
+      "git_last_modified_date": "2026-03-31",
+      "kruchten_class": null,
+      "epitome": "The system will treat version lineage as a first-class concept.",
+      "rationale": "Policy drift often emerges because related artifacts evolve asynchronously. A procedure may reference an older control standard. A policy may be updated while an aligned artifact remains unchanged. Without explicit lineage, contradiction findings lose governance context.",
+      "consequences_or_risk": "- contradiction findings gain structural context\n- stale-reference detection becomes more credible\n- version chains become inspectable\n- seeded demos can show governance evolution, not only text differences\n- future impact analysis has a stronger foundation\n\n\n- lineage data must be maintained accurately\n- some relationships may still require manual modeling\n- future inference logic may be needed for broader corpora",
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Status",
+        "Context",
+        "Decision",
+        "Consequences",
+        "Positive",
+        "Negative",
+        "Notes"
+      ],
+      "choice_tag": null
+    }
+  ],
+  "drivers": [],
+  "traceability": []
+}

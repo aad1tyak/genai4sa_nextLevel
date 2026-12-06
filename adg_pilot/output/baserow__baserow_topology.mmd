@@ -1,0 +1,119 @@
+flowchart LR
+  subgraph L2["C4 Level 2: Containers and Runtime Processes"]
+    l2_caddy["caddy\n[Gateway]"]
+    l2_backend["backend\n[Service]"]
+    l2_web_frontend["web-frontend\n[Service]"]
+    l2_celery["celery\n[Service]"]
+    l2_celery_export_worker["celery-export-worker\n[Service]"]
+    l2_celery_beat_worker["celery-beat-worker\n[Service]"]
+    l2_email_receiver["email-receiver\n[Service]"]
+    l2_db["db\n[Datastore]"]
+    l2_redis["redis\n[Queue]"]
+    l2_volume_permissions_fixer["volume-permissions-fixer\n[Service]"]
+  end
+  subgraph L3["C4 Level 3: Python Modules"]
+    l3_advocate["advocate"]
+    l3_agent["agent"]
+    l3_api["api"]
+    l3_automation["automation"]
+    l3_baserow_enterprise["baserow_enterprise"]
+    l3_baserow_premium["baserow_premium"]
+    l3_builder["builder"]
+    l3_core["core"]
+    l3_dashboard["dashboard"]
+    l3_database["database"]
+    l3_integrations["integrations"]
+    l3_ws["ws"]
+  end
+  l2_caddy -->|"sync (env-service-ref)"| l2_backend
+  l2_caddy -->|"sync (env-service-ref)"| l2_web_frontend
+  l2_backend -->|"rw (compose-depends_on)"| l2_db
+  l2_backend -->|"async (compose-depends_on)"| l2_redis
+  l2_backend -->|"sync (env-service-ref)"| l2_email_receiver
+  l2_web_frontend -->|"sync (compose-depends_on)"| l2_backend
+  l2_celery -->|"rw (compose-depends_on)"| l2_db
+  l2_celery -->|"async (compose-depends_on)"| l2_redis
+  l2_celery -->|"sync (env-service-ref)"| l2_backend
+  l2_celery -->|"sync (env-service-ref)"| l2_email_receiver
+  l2_celery_export_worker -->|"rw (compose-depends_on)"| l2_db
+  l2_celery_export_worker -->|"async (compose-depends_on)"| l2_redis
+  l2_celery_export_worker -->|"sync (env-service-ref)"| l2_backend
+  l2_celery_export_worker -->|"sync (env-service-ref)"| l2_email_receiver
+  l2_celery_beat_worker -->|"rw (compose-depends_on)"| l2_db
+  l2_celery_beat_worker -->|"async (compose-depends_on)"| l2_redis
+  l2_celery_beat_worker -->|"sync (env-service-ref)"| l2_backend
+  l2_celery_beat_worker -->|"sync (env-service-ref)"| l2_email_receiver
+  l2_email_receiver -->|"sync (compose-depends_on)"| l2_backend
+  l2_backend -->|"rw (settings-databases)"| l2_db
+  l2_backend -->|"async (settings-celery-broker)"| l2_redis
+  l2_backend -->|"async (settings-channel-layer)"| l2_redis
+  l2_celery -->|"rw (settings-databases)"| l2_db
+  l2_celery -->|"async (settings-celery-broker)"| l2_redis
+  l3_advocate -->|"sync (python-import)"| l3_api
+  l3_agent -->|"sync (python-import)"| l3_advocate
+  l3_agent -->|"sync (python-import)"| l3_api
+  l3_agent -->|"async (celery-task-import)"| l3_core
+  l3_agent -->|"sync (python-import)"| l3_database
+  l3_agent -->|"sync (python-import)"| l3_integrations
+  l3_agent -->|"async (celery-task-import)"| l3_ws
+  l3_api -->|"sync (python-import)"| l3_core
+  l3_api -->|"sync (python-import)"| l3_dashboard
+  l3_api -->|"sync (python-import)"| l3_database
+  l3_api -->|"sync (python-import)"| l3_integrations
+  l3_automation -->|"sync (python-import)"| l3_api
+  l3_automation -->|"async (celery-task-import)"| l3_core
+  l3_automation -->|"sync (python-import)"| l3_database
+  l3_automation -->|"async (celery-task-import)"| l3_integrations
+  l3_automation -->|"async (celery-task-signal)"| l3_ws
+  l3_baserow_enterprise -->|"sync (python-import)"| l3_advocate
+  l3_baserow_enterprise -->|"sync (python-import)"| l3_agent
+  l3_baserow_enterprise -->|"sync (python-import)"| l3_api
+  l3_baserow_enterprise -->|"sync (python-import)"| l3_automation
+  l3_baserow_enterprise -->|"sync (python-import)"| l3_baserow_premium
+  l3_baserow_enterprise -->|"sync (python-import)"| l3_builder
+  l3_baserow_enterprise -->|"async (celery-task-import)"| l3_core
+  l3_baserow_enterprise -->|"sync (python-import)"| l3_dashboard
+  l3_baserow_enterprise -->|"async (celery-task-import)"| l3_database
+  l3_baserow_enterprise -->|"sync (python-import)"| l3_integrations
+  l3_baserow_enterprise -->|"async (celery-task-signal)"| l3_ws
+  l3_baserow_premium -->|"sync (python-import)"| l3_api
+  l3_baserow_premium -->|"sync (python-import)"| l3_builder
+  l3_baserow_premium -->|"async (celery-task-import)"| l3_core
+  l3_baserow_premium -->|"sync (python-import)"| l3_dashboard
+  l3_baserow_premium -->|"sync (python-import)"| l3_database
+  l3_baserow_premium -->|"sync (python-import)"| l3_integrations
+  l3_baserow_premium -->|"async (celery-task-signal)"| l3_ws
+  l3_builder -->|"sync (python-import)"| l3_api
+  l3_builder -->|"sync (python-import)"| l3_core
+  l3_builder -->|"sync (python-import)"| l3_database
+  l3_builder -->|"sync (python-import)"| l3_integrations
+  l3_builder -->|"async (celery-task-signal)"| l3_ws
+  l3_core -->|"sync (python-import)"| l3_advocate
+  l3_core -->|"async (celery-task-import)"| l3_api
+  l3_core -->|"sync (python-import)"| l3_automation
+  l3_core -->|"sync (python-import)"| l3_baserow_premium
+  l3_core -->|"sync (python-import)"| l3_builder
+  l3_core -->|"sync (python-import)"| l3_dashboard
+  l3_core -->|"sync (python-import)"| l3_database
+  l3_core -->|"sync (python-import)"| l3_integrations
+  l3_core -->|"async (celery-task-signal)"| l3_ws
+  l3_dashboard -->|"sync (python-import)"| l3_api
+  l3_dashboard -->|"sync (python-import)"| l3_core
+  l3_dashboard -->|"sync (python-import)"| l3_database
+  l3_dashboard -->|"sync (python-import)"| l3_integrations
+  l3_dashboard -->|"sync (python-import)"| l3_ws
+  l3_database -->|"async (celery-task-import)"| l3_advocate
+  l3_database -->|"sync (python-import)"| l3_api
+  l3_database -->|"sync (python-import)"| l3_automation
+  l3_database -->|"async (celery-task-import)"| l3_core
+  l3_database -->|"sync (python-import)"| l3_integrations
+  l3_database -->|"async (celery-task-signal)"| l3_ws
+  l3_integrations -->|"sync (python-import)"| l3_advocate
+  l3_integrations -->|"sync (python-import)"| l3_agent
+  l3_integrations -->|"sync (python-import)"| l3_api
+  l3_integrations -->|"async (celery-task-signal)"| l3_automation
+  l3_integrations -->|"sync (python-import)"| l3_builder
+  l3_integrations -->|"async (celery-task-import)"| l3_core
+  l3_integrations -->|"sync (python-import)"| l3_database
+  l3_ws -->|"async (celery-task-import)"| l3_api
+  l3_ws -->|"async (celery-task-import)"| l3_core

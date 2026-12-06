@@ -1,0 +1,36 @@
+flowchart LR
+  subgraph L2["C4 Level 2: Containers and Runtime Processes"]
+    l2_app["app\n[Service]"]
+    l2_frontend_dev["frontend-dev\n[Service]"]
+  end
+  subgraph L3["C4 Level 3: Python Modules"]
+    l3_api["api"]
+    l3_chunker["chunker"]
+    l3_embeddings["embeddings"]
+    l3_history["history"]
+    l3_llm["llm"]
+    l3_observability["observability"]
+    l3_parsers["parsers"]
+    l3_services["services"]
+    l3_vector_store["vector_store"]
+  end
+  l2_frontend_dev -->|"sync (compose-depends_on)"| l2_app
+  l3_api -->|"sync (python-import)"| l3_chunker
+  l3_api -->|"sync (python-import)"| l3_embeddings
+  l3_api -->|"sync (python-import)"| l3_history
+  l3_api -->|"sync (python-import)"| l3_llm
+  l3_api -->|"sync (python-import)"| l3_observability
+  l3_api -->|"sync (python-import)"| l3_services
+  l3_api -->|"sync (python-import)"| l3_vector_store
+  l3_chunker -->|"sync (python-import)"| l3_parsers
+  l3_llm -->|"sync (python-import)"| l3_api
+  l3_llm -->|"sync (python-import)"| l3_observability
+  l3_parsers -->|"sync (python-import)"| l3_api
+  l3_services -->|"sync (python-import)"| l3_api
+  l3_services -->|"sync (python-import)"| l3_chunker
+  l3_services -->|"sync (python-import)"| l3_embeddings
+  l3_services -->|"sync (python-import)"| l3_history
+  l3_services -->|"sync (python-import)"| l3_llm
+  l3_services -->|"sync (python-import)"| l3_observability
+  l3_services -->|"sync (python-import)"| l3_parsers
+  l3_services -->|"sync (python-import)"| l3_vector_store

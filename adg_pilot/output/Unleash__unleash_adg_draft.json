@@ -1,0 +1,3209 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "repo": "Unleash/unleash",
+    "commit_sha": "aa5645888",
+    "branch": "main",
+    "stars": 14351,
+    "stars_source": "github_api",
+    "track_b_populated": false,
+    "compose_files_found": [
+      "docker-compose-enterprise.yml",
+      "docker-compose.postgres.yml",
+      "docker-compose.yml",
+      "scripts/docker-compose.yml",
+      "test-migrations/docker-compose.yml"
+    ],
+    "compose_files_used": [
+      "docker-compose.yml"
+    ],
+    "runtime_files_found": [
+      "frontend/package.json",
+      "package.json"
+    ],
+    "adr_files_found": 32
+  },
+  "topology": {
+    "nodes": [
+      {
+        "id": "l2:web",
+        "level": "L2",
+        "kind": "Service",
+        "roles": [
+          "Service"
+        ],
+        "name": "web",
+        "responsibility": "image=unleashorg/unleash-server:latest",
+        "ports": [
+          "4242:4242"
+        ],
+        "source_file": "docker-compose.yml",
+        "choice_tag": null
+      },
+      {
+        "id": "l2:db",
+        "level": "L2",
+        "kind": "Datastore",
+        "roles": [
+          "Datastore"
+        ],
+        "name": "db",
+        "responsibility": "image=postgres:15",
+        "ports": [],
+        "source_file": "docker-compose.yml",
+        "choice_tag": null
+      },
+      {
+        "id": "l2:frontend",
+        "level": "L2",
+        "kind": "Service",
+        "roles": [
+          "Runtime",
+          "Frontend"
+        ],
+        "name": "frontend",
+        "responsibility": "Runtime process detected from frontend/package.json: dev:vite = TZ=UTC NODE_ENV=development vite-node src/server-dev.ts",
+        "ports": [],
+        "source_file": "frontend/package.json, package.json",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:frontend",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "WorkspacePackage",
+          "UI"
+        ],
+        "name": "frontend",
+        "responsibility": "TypeScript module (4856 source files)",
+        "source_file": "frontend",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-access",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/access",
+        "responsibility": "TypeScript module (4 source files)",
+        "source_file": "src/lib/features/access",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-api-tokens",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/api-tokens",
+        "responsibility": "TypeScript module (3 source files)",
+        "source_file": "src/lib/features/api-tokens",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-apitokencache",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/apitokencache",
+        "responsibility": "TypeScript module (1 source files)",
+        "source_file": "src/lib/features/apitokencache",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-apitokensv2",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/apitokensv2",
+        "responsibility": "TypeScript module (6 source files)",
+        "source_file": "src/lib/features/apitokensv2",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-applications",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/applications",
+        "responsibility": "TypeScript module (4 source files)",
+        "source_file": "src/lib/features/applications",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-change-request-access-service",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/change-request-access-service",
+        "responsibility": "TypeScript module (5 source files)",
+        "source_file": "src/lib/features/change-request-access-service",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-change-request-segment-usage-service",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/change-request-segment-usage-service",
+        "responsibility": "TypeScript module (5 source files)",
+        "source_file": "src/lib/features/change-request-segment-usage-service",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-client-feature-toggles",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/client-feature-toggles",
+        "responsibility": "TypeScript module (22 source files)",
+        "source_file": "src/lib/features/client-feature-toggles",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-constraints",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/constraints",
+        "responsibility": "TypeScript module (6 source files)",
+        "source_file": "src/lib/features/constraints",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-context",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/context",
+        "responsibility": "TypeScript module (8 source files)",
+        "source_file": "src/lib/features/context",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-dependent-features",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/dependent-features",
+        "responsibility": "TypeScript module (11 source files)",
+        "source_file": "src/lib/features/dependent-features",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-edgetokens",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/edgetokens",
+        "responsibility": "TypeScript module (7 source files)",
+        "source_file": "src/lib/features/edgetokens",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-environments",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/environments",
+        "responsibility": "TypeScript module (3 source files)",
+        "source_file": "src/lib/features/environments",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-events",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/events",
+        "responsibility": "TypeScript module (7 source files)",
+        "source_file": "src/lib/features/events",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-export-import-toggles",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/export-import-toggles",
+        "responsibility": "TypeScript module (12 source files)",
+        "source_file": "src/lib/features/export-import-toggles",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-feature-lifecycle",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/feature-lifecycle",
+        "responsibility": "TypeScript module (18 source files)",
+        "source_file": "src/lib/features/feature-lifecycle",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-feature-links",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/feature-links",
+        "responsibility": "TypeScript module (11 source files)",
+        "source_file": "src/lib/features/feature-links",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-feature-naming-pattern",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/feature-naming-pattern",
+        "responsibility": "TypeScript module (2 source files)",
+        "source_file": "src/lib/features/feature-naming-pattern",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-feature-search",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/feature-search",
+        "responsibility": "TypeScript module (9 source files)",
+        "source_file": "src/lib/features/feature-search",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/feature-toggle",
+        "responsibility": "TypeScript module (30 source files)",
+        "source_file": "src/lib/features/feature-toggle",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-frontend-api",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/frontend-api",
+        "responsibility": "TypeScript module (19 source files)",
+        "source_file": "src/lib/features/frontend-api",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-group",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/group",
+        "responsibility": "TypeScript module (1 source files)",
+        "source_file": "src/lib/features/group",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-instance-stats",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/instance-stats",
+        "responsibility": "TypeScript module (12 source files)",
+        "source_file": "src/lib/features/instance-stats",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-integration-events",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/integration-events",
+        "responsibility": "TypeScript module (3 source files)",
+        "source_file": "src/lib/features/integration-events",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-maintenance",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/maintenance",
+        "responsibility": "TypeScript module (4 source files)",
+        "source_file": "src/lib/features/maintenance",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-onboarding",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/onboarding",
+        "responsibility": "TypeScript module (11 source files)",
+        "source_file": "src/lib/features/onboarding",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-pat",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/pat",
+        "responsibility": "TypeScript module (8 source files)",
+        "source_file": "src/lib/features/pat",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-payload-schema",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/payload-schema",
+        "responsibility": "TypeScript module (11 source files)",
+        "source_file": "src/lib/features/payload-schema",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-personal-dashboard",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/personal-dashboard",
+        "responsibility": "TypeScript module (7 source files)",
+        "source_file": "src/lib/features/personal-dashboard",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-playground",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/playground",
+        "responsibility": "TypeScript module (31 source files)",
+        "source_file": "src/lib/features/playground",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-private-project",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/private-project",
+        "responsibility": "TypeScript module (7 source files)",
+        "source_file": "src/lib/features/private-project",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-productivity-report",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/productivity-report",
+        "responsibility": "TypeScript module (2 source files)",
+        "source_file": "src/lib/features/productivity-report",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-project",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/project",
+        "responsibility": "TypeScript module (29 source files)",
+        "source_file": "src/lib/features/project",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-project-environments",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/project-environments",
+        "responsibility": "TypeScript module (8 source files)",
+        "source_file": "src/lib/features/project-environments",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-project-insights",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/project-insights",
+        "responsibility": "TypeScript module (6 source files)",
+        "source_file": "src/lib/features/project-insights",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-project-status",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/project-status",
+        "responsibility": "TypeScript module (12 source files)",
+        "source_file": "src/lib/features/project-status",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-release-plans",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/release-plans",
+        "responsibility": "TypeScript module (16 source files)",
+        "source_file": "src/lib/features/release-plans",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-resource-limits",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/resource-limits",
+        "responsibility": "TypeScript module (1 source files)",
+        "source_file": "src/lib/features/resource-limits",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-scheduler",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/scheduler",
+        "responsibility": "TypeScript module (8 source files)",
+        "source_file": "src/lib/features/scheduler",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-segment",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/segment",
+        "responsibility": "TypeScript module (14 source files)",
+        "source_file": "src/lib/features/segment",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-settings",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/settings",
+        "responsibility": "TypeScript module (7 source files)",
+        "source_file": "src/lib/features/settings",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-tag-type",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/tag-type",
+        "responsibility": "TypeScript module (7 source files)",
+        "source_file": "src/lib/features/tag-type",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-tag-usage",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/tag-usage",
+        "responsibility": "TypeScript module (5 source files)",
+        "source_file": "src/lib/features/tag-usage",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-traffic-data-usage",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/traffic-data-usage",
+        "responsibility": "TypeScript module (4 source files)",
+        "source_file": "src/lib/features/traffic-data-usage",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-ui-observability-controller",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/ui-observability-controller",
+        "responsibility": "TypeScript module (1 source files)",
+        "source_file": "src/lib/features/ui-observability-controller",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-unique-connection",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/unique-connection",
+        "responsibility": "TypeScript module (9 source files)",
+        "source_file": "src/lib/features/unique-connection",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-user-recent-flags",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/user-recent-flags",
+        "responsibility": "TypeScript module (7 source files)",
+        "source_file": "src/lib/features/user-recent-flags",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-user-settings",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/user-settings",
+        "responsibility": "TypeScript module (9 source files)",
+        "source_file": "src/lib/features/user-settings",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-user-subscriptions",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/user-subscriptions",
+        "responsibility": "TypeScript module (10 source files)",
+        "source_file": "src/lib/features/user-subscriptions",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:src-lib-features-users",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": null,
+        "roles": [
+          "FeatureModule"
+        ],
+        "name": "src/lib/features/users",
+        "responsibility": "TypeScript module (4 source files)",
+        "source_file": "src/lib/features/users",
+        "choice_tag": null
+      }
+    ],
+    "edges": [
+      {
+        "src": "l2:web",
+        "dst": "l2:db",
+        "level": "L2",
+        "pattern": "rw",
+        "protocol": "compose-depends_on",
+        "source_file": "docker-compose.yml",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-access",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-access",
+        "dst": "l3:src-lib-features-project-environments",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-api-tokens",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-api-tokens",
+        "dst": "l3:src-lib-features-project-environments",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-api-tokens",
+        "dst": "l3:src-lib-features-resource-limits",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-apitokensv2",
+        "dst": "l3:src-lib-features-apitokencache",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-apitokensv2",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-apitokensv2",
+        "dst": "l3:src-lib-features-project-environments",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-applications",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-change-request-access-service",
+        "dst": "l3:src-lib-features-access",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-client-feature-toggles",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-client-feature-toggles",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 10,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-client-feature-toggles",
+        "dst": "l3:src-lib-features-segment",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 4,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-constraints",
+        "dst": "l3:src-lib-features-context",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-context",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-context",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-context",
+        "dst": "l3:src-lib-features-private-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 4,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-dependent-features",
+        "dst": "l3:src-lib-features-change-request-access-service",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-dependent-features",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-dependent-features",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-environments",
+        "dst": "l3:src-lib-features-project-environments",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-events",
+        "dst": "l3:src-lib-features-access",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-events",
+        "dst": "l3:src-lib-features-client-feature-toggles",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-events",
+        "dst": "l3:src-lib-features-feature-search",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-events",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-events",
+        "dst": "l3:src-lib-features-private-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-export-import-toggles",
+        "dst": "l3:src-lib-features-access",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-export-import-toggles",
+        "dst": "l3:src-lib-features-client-feature-toggles",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-export-import-toggles",
+        "dst": "l3:src-lib-features-context",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 7,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-export-import-toggles",
+        "dst": "l3:src-lib-features-dependent-features",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 4,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-export-import-toggles",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-export-import-toggles",
+        "dst": "l3:src-lib-features-feature-links",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 4,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-export-import-toggles",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 9,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-export-import-toggles",
+        "dst": "l3:src-lib-features-payload-schema",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 4,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-export-import-toggles",
+        "dst": "l3:src-lib-features-private-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-export-import-toggles",
+        "dst": "l3:src-lib-features-segment",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-export-import-toggles",
+        "dst": "l3:src-lib-features-tag-type",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-export-import-toggles",
+        "dst": "l3:src-lib-features-tag-usage",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-lifecycle",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-lifecycle",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 4,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-lifecycle",
+        "dst": "l3:src-lib-features-private-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-lifecycle",
+        "dst": "l3:src-lib-features-project-environments",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-links",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-links",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 5,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-search",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 6,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-search",
+        "dst": "l3:src-lib-features-private-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-toggle",
+        "dst": "l3:src-lib-features-change-request-access-service",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-toggle",
+        "dst": "l3:src-lib-features-client-feature-toggles",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-toggle",
+        "dst": "l3:src-lib-features-constraints",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-toggle",
+        "dst": "l3:src-lib-features-context",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-toggle",
+        "dst": "l3:src-lib-features-dependent-features",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 5,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-toggle",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-toggle",
+        "dst": "l3:src-lib-features-feature-lifecycle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-toggle",
+        "dst": "l3:src-lib-features-feature-links",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 5,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-toggle",
+        "dst": "l3:src-lib-features-feature-naming-pattern",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-toggle",
+        "dst": "l3:src-lib-features-payload-schema",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 7,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-toggle",
+        "dst": "l3:src-lib-features-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-toggle",
+        "dst": "l3:src-lib-features-project-environments",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-toggle",
+        "dst": "l3:src-lib-features-resource-limits",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 4,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-feature-toggle",
+        "dst": "l3:src-lib-features-segment",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 4,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-frontend-api",
+        "dst": "l3:src-lib-features-client-feature-toggles",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-frontend-api",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 6,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-frontend-api",
+        "dst": "l3:src-lib-features-playground",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-frontend-api",
+        "dst": "l3:src-lib-features-segment",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-frontend-api",
+        "dst": "l3:src-lib-features-settings",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-group",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-instance-stats",
+        "dst": "l3:src-lib-features-context",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-instance-stats",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-instance-stats",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 7,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-instance-stats",
+        "dst": "l3:src-lib-features-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-instance-stats",
+        "dst": "l3:src-lib-features-project-environments",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-instance-stats",
+        "dst": "l3:src-lib-features-release-plans",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 4,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-instance-stats",
+        "dst": "l3:src-lib-features-segment",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-instance-stats",
+        "dst": "l3:src-lib-features-settings",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-instance-stats",
+        "dst": "l3:src-lib-features-traffic-data-usage",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-instance-stats",
+        "dst": "l3:src-lib-features-users",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-maintenance",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-maintenance",
+        "dst": "l3:src-lib-features-scheduler",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-maintenance",
+        "dst": "l3:src-lib-features-settings",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-onboarding",
+        "dst": "l3:src-lib-features-feature-lifecycle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-onboarding",
+        "dst": "l3:src-lib-features-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-onboarding",
+        "dst": "l3:src-lib-features-users",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-pat",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-payload-schema",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-payload-schema",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-personal-dashboard",
+        "dst": "l3:src-lib-features-onboarding",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-personal-dashboard",
+        "dst": "l3:src-lib-features-private-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-personal-dashboard",
+        "dst": "l3:src-lib-features-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 7,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-playground",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 11,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-playground",
+        "dst": "l3:src-lib-features-private-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 4,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-playground",
+        "dst": "l3:src-lib-features-segment",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-access",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-api-tokens",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-context",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-dependent-features",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-edgetokens",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-feature-lifecycle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-feature-links",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-feature-naming-pattern",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-feature-search",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 8,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-onboarding",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-private-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 6,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-project-environments",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 5,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-project-insights",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-project-status",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project",
+        "dst": "l3:src-lib-features-resource-limits",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project-environments",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project-environments",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project-environments",
+        "dst": "l3:src-lib-features-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project-insights",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 6,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project-insights",
+        "dst": "l3:src-lib-features-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project-status",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project-status",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project-status",
+        "dst": "l3:src-lib-features-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-project-status",
+        "dst": "l3:src-lib-features-segment",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-release-plans",
+        "dst": "l3:src-lib-features-change-request-access-service",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-release-plans",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-release-plans",
+        "dst": "l3:src-lib-features-payload-schema",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 7,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-scheduler",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-scheduler",
+        "dst": "l3:src-lib-features-maintenance",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-scheduler",
+        "dst": "l3:src-lib-features-settings",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-segment",
+        "dst": "l3:src-lib-features-change-request-access-service",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-segment",
+        "dst": "l3:src-lib-features-change-request-segment-usage-service",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-segment",
+        "dst": "l3:src-lib-features-constraints",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-segment",
+        "dst": "l3:src-lib-features-context",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-segment",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-segment",
+        "dst": "l3:src-lib-features-feature-toggle",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-segment",
+        "dst": "l3:src-lib-features-private-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-segment",
+        "dst": "l3:src-lib-features-release-plans",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-segment",
+        "dst": "l3:src-lib-features-resource-limits",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-settings",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-tag-type",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-tag-type",
+        "dst": "l3:src-lib-features-feature-search",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-tag-type",
+        "dst": "l3:src-lib-features-private-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-tag-type",
+        "dst": "l3:src-lib-features-tag-usage",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 3,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-tag-usage",
+        "dst": "l3:src-lib-features-tag-type",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-user-recent-flags",
+        "dst": "l3:src-lib-features-feature-search",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 4,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-user-recent-flags",
+        "dst": "l3:src-lib-features-private-project",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 4,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-user-subscriptions",
+        "dst": "l3:src-lib-features-events",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 2,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:src-lib-features-users",
+        "dst": "l3:src-lib-features-settings",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "ts-import",
+        "import_count": 1,
+        "source_file": "ts-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "ADR-001",
+      "source_file": "contributing/ADRs/ADRs.md",
+      "title": "ADRs",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-11-23",
+      "kruchten_class": null,
+      "epitome": "ADRs",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Introduction",
+        "Overarching ADRs",
+        "Back-end ADRs",
+        "Front-end ADRs"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-002",
+      "source_file": "contributing/ADRs/back-end/POST-PUT-api-payload.md",
+      "title": "POST-PUT-api-payload",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "When receiving a body from a request we need to take into account 3 possible cases:",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Example: adding new setting field to project settings",
+        "Decision"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-003",
+      "source_file": "contributing/ADRs/back-end/api-version-tracking.md",
+      "title": "api-version-tracking",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-02-10",
+      "git_last_modified_date": "2026-02-10",
+      "kruchten_class": null,
+      "epitome": "We've implemented an automated API stability tracking system based on semantic versioning. Each endpoint declares a `release` object that captures the intended stability milestones. The system calculates stability levels by comparing those milestones against the current version:",
+      "rationale": null,
+      "consequences_or_risk": "**Zero maintenance**: As Unleash versions progress, APIs automatically transition from alpha \u2192 beta \u2192 stable based on the declared milestones.\n\n**Built-in documentation**: The cutoff versions (and optional `releaseVersion`) serve as lifecycle documentation. Anyone can see the intended lifecycle and assess maturity.\n\n**Flexible during development**: Developers estimate which versions a new API will reach beta and stable. If priorities change or development takes longer, they update the milestones.\n\n**Selective disclosure**: Ship alpha features to production for testing without exposing them to ",
+      "consequences_positive": "**Zero maintenance**: As Unleash versions progress, APIs automatically transition from alpha \u2192 beta \u2192 stable based on the declared milestones.\n\n**Built-in documentation**: The cutoff versions (and optional `releaseVersion`) serve as lifecycle documentation. Anyone can see the intended lifecycle and assess maturity.\n\n**Flexible during development**: Developers estimate which versions a new API will reach beta and stable. If priorities change or development takes longer, they update the milestones.\n\n**Selective disclosure**: Ship alpha features to production for testing without exposing them to ",
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision",
+        "Stability Calculation Heuristic",
+        "Developer Guidance (assume current version is 7.4.0)",
+        "Implementation",
+        "Legacy Backfill Window",
+        "Alpha API Behavior",
+        "Consequences",
+        "Positive",
+        "Migration Path",
+        "Trade-offs"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-004",
+      "source_file": "contributing/ADRs/back-end/breaking-db-changes.md",
+      "title": "breaking-db-changes",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "To address these challenges, follow these guidelines:",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision",
+        "Avoid Breaking DB Changes",
+        "Use the \"Expand/Contract\" Pattern",
+        "Code Reviewer Responsibilities",
+        "Separate Migrations as Distinct PRs",
+        "Primary Key Requirement for New Tables"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-005",
+      "source_file": "contributing/ADRs/back-end/correct-type-dependencies.md",
+      "title": "correct-type-dependencies",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "All domain code\u2014including store interfaces and business logic\u2014must operate on domain types, not infrastructure types such as OpenAPI schemas.",
+      "rationale": null,
+      "consequences_or_risk": "* Clear architectural boundaries: Domain is isolated from infrastructure concerns like transport and serialization.\n* Improved modularity: Domain logic can move between OSS and Enterprise without dragging along OpenAPI types or other infrastructure.\n* Greater flexibility: We can evolve domain types rapidly and experimentally without worrying about breaking public API contracts.\n* Increased mapping boilerplate: Conversion logic between domain and infrastructure types must be written explicitly at the boundaries.",
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision",
+        "Consequences",
+        "Example"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-006",
+      "source_file": "contributing/ADRs/back-end/frontend-api-design.md",
+      "title": "frontend-api-design",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "To address these challenges, we came up with a new design:",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-007",
+      "source_file": "contributing/ADRs/back-end/naming.md",
+      "title": "naming",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We have decided to use a naming convention where the files are named after the main class that it contains. Example:",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-008",
+      "source_file": "contributing/ADRs/back-end/preferred-export.md",
+      "title": "preferred-export",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We have decided to use named exports. This will allow us to eliminate the possiblity of exporting a component and renaming it in another file. It also allows us easy access to advanced refactors across the project, because renaming in one place will propagate to all the other places where that import is referenced. This resolves the issues described in the background without any significant downsides.",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-009",
+      "source_file": "contributing/ADRs/back-end/rest-api-guidelines.md",
+      "title": "rest-api-guidelines",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-09-07",
+      "git_last_modified_date": "2026-09-07",
+      "kruchten_class": null,
+      "epitome": "General guidelines for new API endpoints. It's fine to do something different if your requirements are not typical, but it's what most new endpoints should default to.",
+      "rationale": null,
+      "consequences_or_risk": "* New list endpoints paginate by default and behave the same way from the caller's perspective.\n* Frontend and API consumers can predict the query params for search, pagination, and sorting without reading each endpoint's docs.\n* Response shapes stay small and intentional; changing an internal model does not automatically change the API surface.\n* Filtering behavior is consistent with pagination metadata, so the UI can trust `total` and page sizes.\n\n\n* Enveloping list responses can be a breaking change for some endpoints. This convention applies to new endpoints; existing bare-array endpoints ",
+      "consequences_positive": "* New list endpoints paginate by default and behave the same way from the caller's perspective.\n* Frontend and API consumers can predict the query params for search, pagination, and sorting without reading each endpoint's docs.\n* Response shapes stay small and intentional; changing an internal model does not automatically change the API surface.\n* Filtering behavior is consistent with pagination metadata, so the UI can trust `total` and page sizes.",
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision",
+        "URL structure",
+        "Shadowing dynamic path segments",
+        "Naming conventions",
+        "List response shape",
+        "Pagination",
+        "Query parameter conventions",
+        "Return only what the caller needs",
+        "Filter in SQL, not JS",
+        "Consequences",
+        "Positive",
+        "Trade-offs"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-010",
+      "source_file": "contributing/ADRs/back-end/specificity-db-columns.md",
+      "title": "specificity-db-columns",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "To mitigate these risks, we will adopt a standard of explicitly specifying the full table name or alias for each column in our SQL queries. This standard is not just about improving readability, but is crucial for avoiding ambiguity in queries, especially when performing joins between tables. The decision to use the full table name or an alias will be left to the discretion of the developer, with a focus on maximizing clarity and maintainability.",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision",
+        "Example: Preferred vs. discouraged syntax",
+        "Advantages",
+        "Concerns",
+        "Conclusion"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-011",
+      "source_file": "contributing/ADRs/back-end/sql-standards.md",
+      "title": "sql-standards",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-07-27",
+      "git_last_modified_date": "2026-07-27",
+      "kruchten_class": null,
+      "epitome": "#### Create tables and indexes idempotently",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision",
+        "Migrations",
+        "Queries"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-012",
+      "source_file": "contributing/ADRs/back-end/transactional-writes.md",
+      "title": "transactional-writes",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-11-23",
+      "git_last_modified_date": "2026-11-23",
+      "kruchten_class": null,
+      "epitome": "A unit of work is the set of writes that one request, job step or startup step makes and that must commit together, like a database update and its event, or several statements that depend on each other. Each unit runs in one transaction, through the service's `transactional`. Don't split a unit across several `transactional` calls.",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision",
+        "Writes that belong together commit together",
+        "Code Reviewer Responsibilities"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-013",
+      "source_file": "contributing/ADRs/back-end/write-model-vs-read-models.md",
+      "title": "write-model-vs-read-models",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "To address these challenges categorize your problem as one of 3 models:",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision",
+        "Example"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-014",
+      "source_file": "contributing/ADRs/front-end/component-naming.md",
+      "title": "component-naming",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We have decided to use a naming convention for components that uppercases the first letter of the component. This also extends to the filename of the component. The two should always be the same:",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision",
+        "Deviations"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-015",
+      "source_file": "contributing/ADRs/front-end/deprecated/preferred-styles-import-placement.md",
+      "title": "preferred-styles-import-placement",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We have decided to always place style imports as the last import in the file, so that any components that the file may use can safely be overriden with styles from the parent component.",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-016",
+      "source_file": "contributing/ADRs/front-end/handling-tables.md",
+      "title": "handling-tables",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We have decided to **favor consistency over one-off simplicity**.",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": "For pages with no server data handling we need `react-table` for client side data handling. \nFor pages with server data handling we considered two options that we implemented in a spike:\n* not using `react-table` and writing minimal custom code for column visibility, data mapping and row selection. \nNot much else is required since server side is doing sorting/pagination/searching/filtering\n* using `react-table` with the extra cost of the library magic and writing connectors from backend data to `react-table` structures\n\nThe tradeoff is between simplicity of the pages that support server side d",
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Options",
+        "Decision"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-017",
+      "source_file": "contributing/ADRs/front-end/interface-naming.md",
+      "title": "interface-naming",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We have decided to use a naming convention of appending the letter `I` in front of interfaces to signify that we are in fact using an interface. For props, we use `IComponentNameProps`.",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-018",
+      "source_file": "contributing/ADRs/front-end/jsx-conditionals.md",
+      "title": "jsx-conditionals",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "jsx-conditionals",
+      "rationale": null,
+      "consequences_or_risk": "Positive: The codebase will become more type-safe and easier to understand.\n\nNegative: The `<ConditionallyRender />` component is imported in nearly 400 files. Significant refactoring effort is required.\n\nPerformance: There was no measurable performance difference between code with and without this component. This was tested on production bundle, on the features search (table) and projects list pages.",
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": "To avoid these issues, safer alternatives to the `&&` operator can be used:\n\nWe could try to explicitly convert the condition to a boolean, ensuring that only `true` or `false` determine the rendering.\n\n```tsx\n{Boolean(NaN) && <p>\u2754</p>}  // Won't render anything\n{!!0 && <p>\u2754</p>}           // Also safe\n```\n\n**Unfortunately** Biome (the linter we use) does not include rules to automatically enforce a safer usage of the `&&` operator, as ESLint did.\n\nThe ternary operator is a more explicit and safer approach. This covers cases where we need to return `null` or `undefined`.\n\n``` tsx\n{NaN ? <p>\ud83d\udc4d</",
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Pitfalls of `&&` operator",
+        "What's wrong with `<ConditionallyRender />`",
+        "Options considered",
+        "**Convert to boolean**",
+        "Ternary Operator",
+        "Consequences",
+        "Migration plan"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-019",
+      "source_file": "contributing/ADRs/front-end/preferred-component-props-usage.md",
+      "title": "preferred-component-props-usage",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We have decided to use props destructuring inline in components in order to quickly display what properties a component is using.",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-020",
+      "source_file": "contributing/ADRs/front-end/preferred-data-fetching-method.md",
+      "title": "preferred-data-fetching-method",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We have decided to remove redux from our application and fetch all of our data via a third party library called `useSWR` (SWR stands for stale-while-revalidate and is a common cache strategy).",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-021",
+      "source_file": "contributing/ADRs/front-end/preferred-data-mutation-method.md",
+      "title": "preferred-data-mutation-method",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We have decided to standardise data-fetching and error handling by implementing a top level `useAPI` hook that will take care of formatting the",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-022",
+      "source_file": "contributing/ADRs/front-end/preferred-export.md",
+      "title": "preferred-export",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We have decided to standardise exports on named exports. This will allow us to eliminate the possiblity of exporting a component and renaming it in another file.",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-023",
+      "source_file": "contributing/ADRs/front-end/preferred-folder-structure.md",
+      "title": "preferred-folder-structure",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We have decided to create tree-like folder structure that mimics as closely as possible the relationship of the React components in the project. This has a number of benefits:",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision",
+        "Folder structure example:"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-024",
+      "source_file": "contributing/ADRs/front-end/preferred-form-architecture.md",
+      "title": "preferred-form-architecture",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We have decided to architecture our forms in the following way: ",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-025",
+      "source_file": "contributing/ADRs/front-end/preferred-function-type.md",
+      "title": "preferred-function-type",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We have decided to use arrow functions across the board in the project. Both for helper functions and for react components.",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-026",
+      "source_file": "contributing/ADRs/front-end/preferred-styling-method.md",
+      "title": "preferred-styling-method",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-07-13",
+      "kruchten_class": null,
+      "epitome": "We have decided to move away from using makeStyles as it's currently deprecated from @material/ui, and kept alive with an",
+      "rationale": null,
+      "consequences_or_risk": "With makeStyles it was common to reuse CSS fragments via library utilities.\nIn the styled components approach we use themeable functions and object literals.\n\n```ts\nimport { Theme } from '@mui/material';\n\nexport const focusable = (theme: Theme) => ({\n    color: theme.palette.primary.main,\n});\n\nexport const flexRow = {\n    display: 'flex',\n    alignItems: 'center',\n};\n```\n\nUsage:\n```ts\nconst StyledLink = styled(Link)(({ theme }) => ({\n    ...focusable(theme),\n}));\n\n<IconButton sx={focusable}/>\n```\n\nPrefer a name that describes the component's role rather than the base element if possible:\n\n```t",
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision",
+        "When to use `sx` vs `styled`",
+        "Consequences: code sharing"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-027",
+      "source_file": "contributing/ADRs/front-end/sdk-generator.md",
+      "title": "sdk-generator",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "- We will use the [Orval](https://orval.dev/) package to generate the typescript types for our SDK.",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": "- `@openapitools/openapi-generator` - does not offer as many customization options as Orval. It struggles with `anyOf` and `oneOf` types. It fails \n- `rapini`: This package is less flexible and less actively maintained than Orval, and we therefore decided against it.\n- `@openapi-codegen` - does not generate SWR hooks",
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decisions",
+        "Advantages",
+        "Concerns",
+        "Alternative packages considered"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-028",
+      "source_file": "contributing/ADRs/front-end/tracking.md",
+      "title": "tracking",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-09-23",
+      "git_last_modified_date": "2026-09-23",
+      "kruchten_class": null,
+      "epitome": "We have decided to standardise tracking and represent user interactions as a **journey**: one thing a user set out to do. A journey can be a single event, such as expanding an accordion, or multiple events from the first step to the last, such as creating a flag (which involves opening a dialog, confirming it and getting the success or failed result).",
+      "rationale": "We use Plausible with one-off events to record user interactions and see which features are used and what we need to improve. We would like to start using the Flight Recorder SDK with more structured recording of frontend events. Each feature currently chooses its own event name and props, so events from different features have little in common, are difficult to compare, and lack a cohesive story. A consistent convention across the application will address this.",
+      "consequences_or_risk": "* Renaming an event or type splits its history. Do it in its own PR and ensure that any query tool is updated with the date from which the series splits.\n* The compiler only checks the event name and the verb. Whether a journey is named well, whether a prop leaks customer data, and whether a rename kept its history, is only caught in review.",
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": "* Keep one-off events. No migration, but tracking is less cohesive and harder to analyze across features.\n* Use only the audit event log. Shows what happened but it doesn't show what users tried to do and abandoned. Lacks insight into user intent.",
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Context",
+        "Decision",
+        "Alternatives",
+        "Consequences"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-029",
+      "source_file": "contributing/ADRs/overarching/domain-language.md",
+      "title": "domain-language",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We have decided to use the same domain language for the features we develop. Each feature will have it's own domain language to keep it consistent across the codebase.",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision",
+        "Change requests domain language"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-030",
+      "source_file": "contributing/ADRs/overarching/logging-levels.md",
+      "title": "logging-levels",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "We should agree on the semantic information carried in each level, and which levels are ok to ignore while scanning logs from running applications.",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Date: 2025-03-20",
+        "Background",
+        "Decision",
+        "Change",
+        "Examples"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-031",
+      "source_file": "contributing/ADRs/overarching/logging.md",
+      "title": "logging",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "When we log at the error level, we should give the person debugging as much information as possible.",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision",
+        "Change"
+      ],
+      "choice_tag": null
+    },
+    {
+      "id": "ADR-032",
+      "source_file": "contributing/ADRs/overarching/separation-request-response-schemas.md",
+      "title": "separation-request-response-schemas",
+      "status": "Unknown",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-01-16",
+      "git_last_modified_date": "2026-01-16",
+      "kruchten_class": null,
+      "epitome": "After careful consideration and discussion, it has been decided to separate the request and response schemas to address the challenges we have encountered. By creating distinct schemas for requests and responses, we aim to improve the flexibility and precision of our API documentation.",
+      "rationale": null,
+      "consequences_or_risk": null,
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": null,
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Background",
+        "Decision",
+        "Advantages",
+        "Concerns",
+        "Conclusion"
+      ],
+      "choice_tag": null
+    }
+  ],
+  "drivers": [],
+  "traceability": []
+}

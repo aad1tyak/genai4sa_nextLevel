@@ -1,0 +1,13 @@
+# Local upstream clones are large and reproducible; see adg_pilot/REPOS.md
+adg_pilot/repos/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# OS/editor
+.DS_Store

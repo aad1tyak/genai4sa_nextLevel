@@ -1,0 +1,62 @@
+flowchart LR
+  subgraph L2["C4 Level 2: Containers and Runtime Processes"]
+    l2_db["db\n[Datastore]"]
+    l2_redis["redis\n[Queue]"]
+    l2_backend["backend\n[Service]"]
+    l2_celery_worker["celery-worker\n[Service]"]
+    l2_frontend["frontend\n[Service]"]
+  end
+  subgraph L3["C4 Level 3: Python Modules"]
+    l3_accounts["accounts"]
+    l3_audits["audits"]
+    l3_comparisons["comparisons"]
+    l3_config["config"]
+    l3_core["core"]
+    l3_documents["documents"]
+    l3_evals["evals"]
+    l3_findings["findings"]
+    l3_health["health"]
+    l3_lineage["lineage"]
+    l3_observability["observability"]
+    l3_reviews["reviews"]
+    l3_sectioning["sectioning"]
+    l3_statements["statements"]
+  end
+  l2_backend -->|"rw (settings-databases)"| l2_db
+  l2_backend -->|"async (settings-celery-broker)"| l2_redis
+  l2_backend -->|"async (settings-channel-layer)"| l2_redis
+  l2_celery_worker -->|"rw (settings-databases)"| l2_db
+  l2_celery_worker -->|"async (settings-celery-broker)"| l2_redis
+  l2_frontend -->|"sync (env-api-origin)"| l2_backend
+  l3_audits -->|"sync (python-import)"| l3_core
+  l3_comparisons -->|"sync (python-import)"| l3_audits
+  l3_comparisons -->|"sync (python-import)"| l3_core
+  l3_comparisons -->|"sync (python-import)"| l3_documents
+  l3_comparisons -->|"sync (python-import)"| l3_findings
+  l3_comparisons -->|"sync (python-import)"| l3_observability
+  l3_comparisons -->|"sync (python-import)"| l3_reviews
+  l3_comparisons -->|"sync (python-import)"| l3_statements
+  l3_config -->|"sync (python-import)"| l3_observability
+  l3_documents -->|"async (celery-task-import)"| l3_audits
+  l3_documents -->|"sync (python-import)"| l3_core
+  l3_documents -->|"sync (python-import)"| l3_lineage
+  l3_documents -->|"async (celery-task-import)"| l3_statements
+  l3_evals -->|"sync (python-import)"| l3_core
+  l3_findings -->|"sync (python-import)"| l3_comparisons
+  l3_findings -->|"sync (python-import)"| l3_core
+  l3_findings -->|"sync (python-import)"| l3_documents
+  l3_findings -->|"sync (python-import)"| l3_observability
+  l3_findings -->|"sync (python-import)"| l3_statements
+  l3_lineage -->|"sync (python-import)"| l3_core
+  l3_lineage -->|"sync (python-import)"| l3_documents
+  l3_observability -->|"sync (python-import)"| l3_comparisons
+  l3_observability -->|"sync (python-import)"| l3_core
+  l3_observability -->|"sync (python-import)"| l3_documents
+  l3_observability -->|"sync (python-import)"| l3_evals
+  l3_observability -->|"sync (python-import)"| l3_findings
+  l3_observability -->|"sync (python-import)"| l3_reviews
+  l3_reviews -->|"sync (python-import)"| l3_audits
+  l3_reviews -->|"sync (python-import)"| l3_core
+  l3_reviews -->|"sync (python-import)"| l3_findings
+  l3_statements -->|"sync (python-import)"| l3_core
+  l3_statements -->|"sync (python-import)"| l3_documents

@@ -1,0 +1,147 @@
+flowchart LR
+  subgraph L2["C4 Level 2: Containers and Runtime Processes"]
+    l2_app["app\n[Service]"]
+    l2_worker["worker\n[Service]"]
+    l2_postgres["postgres\n[Datastore]"]
+    l2_redis["redis\n[Queue]"]
+    l2_frontend["frontend\n[Service]"]
+  end
+  subgraph L3["C4 Level 3: Python Modules"]
+    l3_packages_cli["packages/cli"]
+    l3_packages_core_ai_providers["packages/core/ai-providers"]
+    l3_packages_core_execution["packages/core/execution"]
+    l3_packages_core_formula["packages/core/formula"]
+    l3_packages_core_piece_types["packages/core/piece-types"]
+    l3_packages_core_shared["packages/core/shared"]
+    l3_packages_core_utils["packages/core/utils"]
+    l3_packages_ee_embed_sdk["packages/ee/embed-sdk"]
+    l3_packages_pieces_common["packages/pieces/common"]
+    l3_packages_pieces_community["packages/pieces/community"]
+    l3_packages_pieces_core_approval["packages/pieces/core/approval"]
+    l3_packages_pieces_core_connections["packages/pieces/core/connections"]
+    l3_packages_pieces_core_crypto["packages/pieces/core/crypto"]
+    l3_packages_pieces_core_csv["packages/pieces/core/csv"]
+    l3_packages_pieces_core_data_mapper["packages/pieces/core/data-mapper"]
+    l3_packages_pieces_core_data_summarizer["packages/pieces/core/data-summarizer"]
+    l3_packages_pieces_core_date_helper["packages/pieces/core/date-helper"]
+    l3_packages_pieces_core_delay["packages/pieces/core/delay"]
+    l3_packages_pieces_core_file_helper["packages/pieces/core/file-helper"]
+    l3_packages_pieces_core_forms["packages/pieces/core/forms"]
+    l3_packages_pieces_core_graphql["packages/pieces/core/graphql"]
+    l3_packages_pieces_core_http["packages/pieces/core/http"]
+    l3_packages_pieces_core_image_helper["packages/pieces/core/image-helper"]
+    l3_packages_pieces_core_manual_trigger["packages/pieces/core/manual-trigger"]
+    l3_packages_pieces_core_math_helper["packages/pieces/core/math-helper"]
+    l3_packages_pieces_core_pdf["packages/pieces/core/pdf"]
+    l3_packages_pieces_core_qrcode["packages/pieces/core/qrcode"]
+    l3_packages_pieces_core_schedule["packages/pieces/core/schedule"]
+    l3_packages_pieces_core_sftp["packages/pieces/core/sftp"]
+    l3_packages_pieces_core_smtp["packages/pieces/core/smtp"]
+    l3_packages_pieces_core_store["packages/pieces/core/store"]
+    l3_packages_pieces_core_subflows["packages/pieces/core/subflows"]
+    l3_packages_pieces_core_tables["packages/pieces/core/tables"]
+    l3_packages_pieces_core_tags["packages/pieces/core/tags"]
+    l3_packages_pieces_core_text_helper["packages/pieces/core/text-helper"]
+    l3_packages_pieces_core_webhook["packages/pieces/core/webhook"]
+    l3_packages_pieces_core_word_documents["packages/pieces/core/word-documents"]
+    l3_packages_pieces_core_xml["packages/pieces/core/xml"]
+    l3_packages_pieces_framework["packages/pieces/framework"]
+    l3_packages_server_api["packages/server/api"]
+    l3_packages_server_engine["packages/server/engine"]
+    l3_packages_server_sandbox["packages/server/sandbox"]
+    l3_packages_server_utils["packages/server/utils"]
+    l3_packages_server_worker["packages/server/worker"]
+    l3_packages_tests_e2e["packages/tests-e2e"]
+    l3_packages_web["packages/web"]
+  end
+  l2_app -->|"rw (compose-depends_on)"| l2_postgres
+  l2_app -->|"async (compose-depends_on)"| l2_redis
+  l2_worker -->|"sync (compose-depends_on)"| l2_app
+  l3_packages_cli -->|"sync (ts-import)"| l3_packages_core_shared
+  l3_packages_cli -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_cli -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_core_ai_providers -->|"sync (ts-import)"| l3_packages_core_piece_types
+  l3_packages_core_ai_providers -->|"sync (ts-import)"| l3_packages_core_utils
+  l3_packages_core_execution -->|"sync (ts-import)"| l3_packages_core_piece_types
+  l3_packages_core_execution -->|"sync (ts-import)"| l3_packages_core_utils
+  l3_packages_core_piece_types -->|"sync (ts-import)"| l3_packages_core_utils
+  l3_packages_core_shared -->|"sync (ts-import)"| l3_packages_core_execution
+  l3_packages_core_shared -->|"sync (ts-import)"| l3_packages_core_piece_types
+  l3_packages_core_shared -->|"sync (ts-import)"| l3_packages_core_utils
+  l3_packages_pieces_common -->|"sync (ts-import)"| l3_packages_core_utils
+  l3_packages_pieces_common -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_community -->|"sync (ts-import)"| l3_packages_core_shared
+  l3_packages_pieces_community -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_pieces_community -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_approval -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_connections -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_crypto -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_pieces_core_crypto -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_csv -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_data_mapper -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_data_summarizer -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_date_helper -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_pieces_core_date_helper -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_delay -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_pieces_core_delay -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_file_helper -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_forms -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_graphql -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_pieces_core_graphql -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_http -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_pieces_core_http -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_image_helper -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_manual_trigger -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_math_helper -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_pieces_core_math_helper -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_pdf -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_pieces_core_pdf -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_qrcode -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_schedule -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_sftp -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_pieces_core_sftp -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_smtp -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_store -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_pieces_core_store -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_subflows -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_pieces_core_subflows -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_tables -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_pieces_core_tables -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_tags -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_text_helper -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_pieces_core_text_helper -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_webhook -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_word_documents -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_pieces_core_word_documents -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_core_xml -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_pieces_framework -->|"sync (ts-import)"| l3_packages_core_piece_types
+  l3_packages_pieces_framework -->|"sync (ts-import)"| l3_packages_core_utils
+  l3_packages_server_api -->|"sync (ts-import)"| l3_packages_core_ai_providers
+  l3_packages_server_api -->|"sync (ts-import)"| l3_packages_core_execution
+  l3_packages_server_api -->|"sync (ts-import)"| l3_packages_core_formula
+  l3_packages_server_api -->|"sync (ts-import)"| l3_packages_core_piece_types
+  l3_packages_server_api -->|"sync (ts-import)"| l3_packages_core_shared
+  l3_packages_server_api -->|"sync (ts-import)"| l3_packages_core_utils
+  l3_packages_server_api -->|"sync (ts-import)"| l3_packages_pieces_common
+  l3_packages_server_api -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_server_api -->|"sync (ts-import)"| l3_packages_server_utils
+  l3_packages_server_engine -->|"sync (ts-import)"| l3_packages_core_execution
+  l3_packages_server_engine -->|"sync (ts-import)"| l3_packages_core_formula
+  l3_packages_server_engine -->|"sync (ts-import)"| l3_packages_core_shared
+  l3_packages_server_engine -->|"sync (ts-import)"| l3_packages_core_utils
+  l3_packages_server_engine -->|"sync (ts-import)"| l3_packages_pieces_framework
+  l3_packages_server_sandbox -->|"sync (ts-import)"| l3_packages_core_shared
+  l3_packages_server_sandbox -->|"sync (ts-import)"| l3_packages_core_utils
+  l3_packages_server_sandbox -->|"sync (ts-import)"| l3_packages_server_utils
+  l3_packages_server_utils -->|"sync (ts-import)"| l3_packages_core_ai_providers
+  l3_packages_server_utils -->|"sync (ts-import)"| l3_packages_core_shared
+  l3_packages_server_utils -->|"sync (ts-import)"| l3_packages_core_utils
+  l3_packages_server_worker -->|"sync (ts-import)"| l3_packages_core_shared
+  l3_packages_server_worker -->|"sync (ts-import)"| l3_packages_core_utils
+  l3_packages_server_worker -->|"sync (ts-import)"| l3_packages_server_sandbox
+  l3_packages_server_worker -->|"sync (ts-import)"| l3_packages_server_utils
+  l3_packages_web -->|"sync (ts-import)"| l3_packages_core_formula
+  l3_packages_web -->|"sync (ts-import)"| l3_packages_core_shared
+  l3_packages_web -->|"sync (ts-import)"| l3_packages_core_utils
+  l3_packages_web -->|"sync (ts-import)"| l3_packages_ee_embed_sdk
+  l3_packages_web -->|"sync (ts-import)"| l3_packages_pieces_framework

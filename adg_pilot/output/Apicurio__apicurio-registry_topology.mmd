@@ -1,0 +1,177 @@
+flowchart LR
+  subgraph L2["C4 Level 2: Containers and Runtime Processes"]
+    l2_registry["registry\n[Service]"]
+    l2_support_chat["support-chat\n[Service]"]
+  end
+  subgraph L3["C4 Level 3: Python Modules"]
+    l3_app["app"]
+    l3_authz["authz"]
+    l3_common["common"]
+    l3_config_index_definitions["config-index/definitions"]
+    l3_config_index_deployment["config-index/deployment"]
+    l3_config_index_runtime["config-index/runtime"]
+    l3_contracts_rules["contracts-rules"]
+    l3_schema_resolver["schema-resolver"]
+    l3_schema_util_agents["schema-util/agents"]
+    l3_schema_util_asyncapi["schema-util/asyncapi"]
+    l3_schema_util_avro["schema-util/avro"]
+    l3_schema_util_common["schema-util/common"]
+    l3_schema_util_graphql["schema-util/graphql"]
+    l3_schema_util_iceberg["schema-util/iceberg"]
+    l3_schema_util_json["schema-util/json"]
+    l3_schema_util_kconnect["schema-util/kconnect"]
+    l3_schema_util_openapi["schema-util/openapi"]
+    l3_schema_util_openrpc["schema-util/openrpc"]
+    l3_schema_util_protobuf["schema-util/protobuf"]
+    l3_schema_util_references["schema-util/references"]
+    l3_schema_util_thrift["schema-util/thrift"]
+    l3_schema_util_util_provider["schema-util/util-provider"]
+    l3_schema_util_wsdl["schema-util/wsdl"]
+    l3_schema_util_xml["schema-util/xml"]
+    l3_schema_util_xsd["schema-util/xsd"]
+    l3_scope_api["scope-api"]
+    l3_scope_api_tck["scope-api-tck"]
+    l3_serdes_generic_serde_common["serdes/generic/serde-common"]
+    l3_serdes_generic_serde_common_avro["serdes/generic/serde-common-avro"]
+    l3_serdes_generic_serde_common_jsonschema["serdes/generic/serde-common-jsonschema"]
+    l3_serdes_generic_serde_common_protobuf["serdes/generic/serde-common-protobuf"]
+    l3_serdes_kafka_avro_serde["serdes/kafka/avro-serde"]
+    l3_serdes_kafka_jsonschema_serde["serdes/kafka/jsonschema-serde"]
+    l3_serdes_kafka_protobuf_serde["serdes/kafka/protobuf-serde"]
+    l3_serdes_kafka_serde_kafka_common["serdes/kafka/serde-kafka-common"]
+    l3_serdes_nats_avro_serde["serdes/nats/avro-serde"]
+    l3_serdes_pulsar_avro_serde["serdes/pulsar/avro-serde"]
+    l3_utils_importexport["utils/importexport"]
+    l3_utils_maven_plugin["utils/maven-plugin"]
+    l3_utils_protobuf_schema_utilities["utils/protobuf-schema-utilities"]
+    l3_utils_raml_test_micro_service["utils/raml-test-micro-service"]
+    l3_utils_tests["utils/tests"]
+  end
+  l2_support_chat -->|"sync (compose-depends_on)"| l2_registry
+  l3_app -->|"sync (java-import)"| l3_authz
+  l3_app -->|"sync (java-import)"| l3_common
+  l3_app -->|"sync (java-import)"| l3_config_index_definitions
+  l3_app -->|"sync (java-import)"| l3_schema_util_agents
+  l3_app -->|"sync (java-import)"| l3_schema_util_avro
+  l3_app -->|"sync (java-import)"| l3_schema_util_common
+  l3_app -->|"sync (java-import)"| l3_schema_util_json
+  l3_app -->|"sync (java-import)"| l3_schema_util_protobuf
+  l3_app -->|"sync (java-import)"| l3_schema_util_references
+  l3_app -->|"sync (java-import)"| l3_schema_util_util_provider
+  l3_app -->|"sync (java-import)"| l3_scope_api
+  l3_app -->|"sync (java-import)"| l3_utils_importexport
+  l3_app -->|"sync (java-import)"| l3_utils_protobuf_schema_utilities
+  l3_authz -->|"sync (java-import)"| l3_scope_api
+  l3_config_index_deployment -->|"sync (java-import)"| l3_config_index_definitions
+  l3_config_index_deployment -->|"sync (java-import)"| l3_config_index_runtime
+  l3_config_index_runtime -->|"sync (java-import)"| l3_config_index_definitions
+  l3_contracts_rules -->|"sync (java-import)"| l3_app
+  l3_schema_resolver -->|"sync (java-import)"| l3_app
+  l3_schema_resolver -->|"sync (java-import)"| l3_common
+  l3_schema_util_agents -->|"sync (java-import)"| l3_app
+  l3_schema_util_agents -->|"sync (java-import)"| l3_common
+  l3_schema_util_agents -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_agents -->|"sync (java-import)"| l3_schema_util_json
+  l3_schema_util_agents -->|"sync (java-import)"| l3_schema_util_util_provider
+  l3_schema_util_asyncapi -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_asyncapi -->|"sync (java-import)"| l3_schema_util_openapi
+  l3_schema_util_avro -->|"sync (java-import)"| l3_app
+  l3_schema_util_avro -->|"sync (java-import)"| l3_common
+  l3_schema_util_avro -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_common -->|"sync (java-import)"| l3_app
+  l3_schema_util_common -->|"sync (java-import)"| l3_common
+  l3_schema_util_graphql -->|"sync (java-import)"| l3_app
+  l3_schema_util_graphql -->|"sync (java-import)"| l3_common
+  l3_schema_util_graphql -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_iceberg -->|"sync (java-import)"| l3_app
+  l3_schema_util_iceberg -->|"sync (java-import)"| l3_common
+  l3_schema_util_iceberg -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_json -->|"sync (java-import)"| l3_app
+  l3_schema_util_json -->|"sync (java-import)"| l3_common
+  l3_schema_util_json -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_kconnect -->|"sync (java-import)"| l3_app
+  l3_schema_util_kconnect -->|"sync (java-import)"| l3_common
+  l3_schema_util_kconnect -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_kconnect -->|"sync (java-import)"| l3_schema_util_json
+  l3_schema_util_openapi -->|"sync (java-import)"| l3_app
+  l3_schema_util_openapi -->|"sync (java-import)"| l3_common
+  l3_schema_util_openapi -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_openrpc -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_openrpc -->|"sync (java-import)"| l3_schema_util_openapi
+  l3_schema_util_protobuf -->|"sync (java-import)"| l3_app
+  l3_schema_util_protobuf -->|"sync (java-import)"| l3_common
+  l3_schema_util_protobuf -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_protobuf -->|"sync (java-import)"| l3_utils_protobuf_schema_utilities
+  l3_schema_util_references -->|"sync (java-import)"| l3_common
+  l3_schema_util_references -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_references -->|"sync (java-import)"| l3_schema_util_util_provider
+  l3_schema_util_thrift -->|"sync (java-import)"| l3_app
+  l3_schema_util_thrift -->|"sync (java-import)"| l3_common
+  l3_schema_util_thrift -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_common
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_schema_util_asyncapi
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_schema_util_avro
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_schema_util_graphql
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_schema_util_iceberg
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_schema_util_json
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_schema_util_kconnect
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_schema_util_openapi
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_schema_util_openrpc
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_schema_util_protobuf
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_schema_util_thrift
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_schema_util_wsdl
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_schema_util_xml
+  l3_schema_util_util_provider -->|"sync (java-import)"| l3_schema_util_xsd
+  l3_schema_util_wsdl -->|"sync (java-import)"| l3_app
+  l3_schema_util_wsdl -->|"sync (java-import)"| l3_common
+  l3_schema_util_wsdl -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_wsdl -->|"sync (java-import)"| l3_schema_util_xml
+  l3_schema_util_wsdl -->|"sync (java-import)"| l3_schema_util_xsd
+  l3_schema_util_xml -->|"sync (java-import)"| l3_app
+  l3_schema_util_xml -->|"sync (java-import)"| l3_common
+  l3_schema_util_xml -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_xsd -->|"sync (java-import)"| l3_app
+  l3_schema_util_xsd -->|"sync (java-import)"| l3_common
+  l3_schema_util_xsd -->|"sync (java-import)"| l3_schema_util_common
+  l3_schema_util_xsd -->|"sync (java-import)"| l3_schema_util_xml
+  l3_scope_api_tck -->|"sync (java-import)"| l3_scope_api
+  l3_serdes_generic_serde_common -->|"sync (java-import)"| l3_app
+  l3_serdes_generic_serde_common -->|"sync (java-import)"| l3_schema_resolver
+  l3_serdes_generic_serde_common_avro -->|"sync (java-import)"| l3_common
+  l3_serdes_generic_serde_common_avro -->|"sync (java-import)"| l3_schema_resolver
+  l3_serdes_generic_serde_common_avro -->|"sync (java-import)"| l3_serdes_generic_serde_common
+  l3_serdes_generic_serde_common_jsonschema -->|"sync (java-import)"| l3_common
+  l3_serdes_generic_serde_common_jsonschema -->|"sync (java-import)"| l3_schema_resolver
+  l3_serdes_generic_serde_common_jsonschema -->|"sync (java-import)"| l3_serdes_generic_serde_common
+  l3_serdes_generic_serde_common_protobuf -->|"sync (java-import)"| l3_common
+  l3_serdes_generic_serde_common_protobuf -->|"sync (java-import)"| l3_schema_resolver
+  l3_serdes_generic_serde_common_protobuf -->|"sync (java-import)"| l3_schema_util_protobuf
+  l3_serdes_generic_serde_common_protobuf -->|"sync (java-import)"| l3_serdes_generic_serde_common
+  l3_serdes_generic_serde_common_protobuf -->|"sync (java-import)"| l3_utils_protobuf_schema_utilities
+  l3_serdes_kafka_avro_serde -->|"sync (java-import)"| l3_common
+  l3_serdes_kafka_avro_serde -->|"sync (java-import)"| l3_schema_resolver
+  l3_serdes_kafka_avro_serde -->|"sync (java-import)"| l3_serdes_kafka_serde_kafka_common
+  l3_serdes_kafka_jsonschema_serde -->|"sync (java-import)"| l3_schema_resolver
+  l3_serdes_kafka_jsonschema_serde -->|"sync (java-import)"| l3_serdes_kafka_serde_kafka_common
+  l3_serdes_kafka_protobuf_serde -->|"sync (java-import)"| l3_common
+  l3_serdes_kafka_protobuf_serde -->|"sync (java-import)"| l3_schema_resolver
+  l3_serdes_kafka_protobuf_serde -->|"sync (java-import)"| l3_serdes_kafka_serde_kafka_common
+  l3_serdes_kafka_protobuf_serde -->|"sync (java-import)"| l3_utils_protobuf_schema_utilities
+  l3_serdes_kafka_serde_kafka_common -->|"sync (java-import)"| l3_app
+  l3_serdes_kafka_serde_kafka_common -->|"sync (java-import)"| l3_common
+  l3_serdes_kafka_serde_kafka_common -->|"sync (java-import)"| l3_schema_resolver
+  l3_serdes_kafka_serde_kafka_common -->|"sync (java-import)"| l3_serdes_generic_serde_common
+  l3_serdes_nats_avro_serde -->|"sync (java-import)"| l3_serdes_generic_serde_common_avro
+  l3_serdes_pulsar_avro_serde -->|"sync (java-import)"| l3_serdes_generic_serde_common
+  l3_utils_importexport -->|"sync (java-import)"| l3_common
+  l3_utils_maven_plugin -->|"sync (java-import)"| l3_app
+  l3_utils_maven_plugin -->|"sync (java-import)"| l3_common
+  l3_utils_maven_plugin -->|"sync (java-import)"| l3_schema_util_common
+  l3_utils_maven_plugin -->|"sync (java-import)"| l3_schema_util_references
+  l3_utils_maven_plugin -->|"sync (java-import)"| l3_schema_util_util_provider
+  l3_utils_raml_test_micro_service -->|"sync (java-import)"| l3_app
+  l3_utils_raml_test_micro_service -->|"sync (java-import)"| l3_common
+  l3_utils_raml_test_micro_service -->|"sync (java-import)"| l3_schema_util_common
+  l3_utils_tests -->|"sync (java-import)"| l3_app
+  l3_utils_tests -->|"sync (java-import)"| l3_common

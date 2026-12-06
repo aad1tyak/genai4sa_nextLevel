@@ -1,0 +1,891 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "repo": "ScilifelabDataCentre/serve",
+    "commit_sha": "5a64b629",
+    "branch": "develop",
+    "stars": 16,
+    "stars_source": "github_api",
+    "track_b_populated": false,
+    "compose_files_found": [
+      "docker-compose.yaml"
+    ],
+    "compose_files_used": [
+      "docker-compose.yaml"
+    ],
+    "runtime_files_found": [
+      "docker-compose.yaml",
+      "studio/settings.py"
+    ],
+    "adr_files_found": 1
+  },
+  "topology": {
+    "nodes": [
+      {
+        "id": "l2:db",
+        "level": "L2",
+        "kind": "Datastore",
+        "roles": [
+          "Datastore"
+        ],
+        "name": "db",
+        "responsibility": "image=postgres:17.6",
+        "ports": [],
+        "source_file": "docker-compose.yaml",
+        "choice_tag": null
+      },
+      {
+        "id": "l2:stackn-base",
+        "level": "L2",
+        "kind": "Service",
+        "roles": [
+          "Service"
+        ],
+        "name": "stackn-base",
+        "responsibility": "image=stackn:base; build=.",
+        "ports": [],
+        "source_file": "docker-compose.yaml",
+        "choice_tag": null
+      },
+      {
+        "id": "l2:stackn-profiling",
+        "level": "L2",
+        "kind": "Service",
+        "roles": [
+          "Service"
+        ],
+        "name": "stackn-profiling",
+        "responsibility": "image=stackn:profiling; build=.",
+        "ports": [],
+        "source_file": "docker-compose.yaml",
+        "choice_tag": null
+      },
+      {
+        "id": "l2:studio",
+        "level": "L2",
+        "kind": "Service",
+        "roles": [
+          "Service"
+        ],
+        "name": "studio",
+        "responsibility": "image=${PROFILING:-stackn:base}; cmd=scripts/wait-for-it.sh db:5432 -- sh scripts/run_web.sh",
+        "ports": [
+          "8080:8080"
+        ],
+        "source_file": "docker-compose.yaml",
+        "choice_tag": null
+      },
+      {
+        "id": "l2:redis",
+        "level": "L2",
+        "kind": "Queue",
+        "roles": [
+          "Queue"
+        ],
+        "name": "redis",
+        "responsibility": "image=redis",
+        "ports": [
+          "6379:6379"
+        ],
+        "source_file": "docker-compose.yaml",
+        "choice_tag": null
+      },
+      {
+        "id": "l2:rabbit",
+        "level": "L2",
+        "kind": "Queue",
+        "roles": [
+          "Queue"
+        ],
+        "name": "rabbit",
+        "responsibility": "image=rabbitmq:3.13",
+        "ports": [
+          "5672:5672",
+          "15672:15672"
+        ],
+        "source_file": "docker-compose.yaml",
+        "choice_tag": null
+      },
+      {
+        "id": "l2:celery-worker",
+        "level": "L2",
+        "kind": "Service",
+        "roles": [
+          "Service",
+          "Runtime",
+          "Worker"
+        ],
+        "name": "celery-worker",
+        "responsibility": "image=stackn:base; cmd=sh ./scripts/run_worker.sh; Runtime process detected from studio/settings.py: Celery broker settings present",
+        "ports": [],
+        "source_file": "docker-compose.yaml, studio/settings.py",
+        "choice_tag": null
+      },
+      {
+        "id": "l2:celery-beat",
+        "level": "L2",
+        "kind": "Service",
+        "roles": [
+          "Service"
+        ],
+        "name": "celery-beat",
+        "responsibility": "image=stackn:base; cmd=sh ./scripts/run_beat.sh",
+        "ports": [],
+        "source_file": "docker-compose.yaml",
+        "choice_tag": null
+      },
+      {
+        "id": "l2:event-listener",
+        "level": "L2",
+        "kind": "Service",
+        "roles": [
+          "Service"
+        ],
+        "name": "event-listener",
+        "responsibility": "image=ghcr.io/scilifelabdatacentre/serve-event-listener/event-listener:v1.4.0",
+        "ports": [],
+        "source_file": "docker-compose.yaml",
+        "choice_tag": null
+      },
+      {
+        "id": "l2:unit-tests",
+        "level": "L2",
+        "kind": "Service",
+        "roles": [
+          "Service"
+        ],
+        "name": "unit-tests",
+        "responsibility": "image=stackn:base; cmd=pytest -n auto -m not integration",
+        "ports": [],
+        "source_file": "docker-compose.yaml",
+        "choice_tag": null
+      },
+      {
+        "id": "l2:ui-tests",
+        "level": "L2",
+        "kind": "Service",
+        "roles": [
+          "Service"
+        ],
+        "name": "ui-tests",
+        "responsibility": "build=.",
+        "ports": [],
+        "source_file": "docker-compose.yaml",
+        "choice_tag": null
+      },
+      {
+        "id": "l2:backend",
+        "level": "L2",
+        "kind": "Service",
+        "roles": [
+          "Runtime",
+          "Backend"
+        ],
+        "name": "backend",
+        "responsibility": "Runtime process detected from studio/settings.py: Django/ASGI settings present",
+        "ports": [],
+        "source_file": "studio/settings.py",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:api",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:backend",
+        "roles": [
+          "API/Views"
+        ],
+        "name": "api",
+        "responsibility": "Python module (API/Views; 18 .py files)",
+        "source_file": "api",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:apps",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:backend",
+        "roles": [
+          "API/Views",
+          "Async Tasks"
+        ],
+        "name": "apps",
+        "responsibility": "Python module (API/Views, Async Tasks; 104 .py files)",
+        "source_file": "apps",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:common",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:backend",
+        "roles": [
+          "API/Views",
+          "Data Models",
+          "Async Tasks"
+        ],
+        "name": "common",
+        "responsibility": "Python module (API/Views, Data Models, Async Tasks; 37 .py files)",
+        "source_file": "common",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:doi-minting",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:backend",
+        "roles": [
+          "API/Views",
+          "Data Models"
+        ],
+        "name": "doi_minting",
+        "responsibility": "Python module (API/Views, Data Models; 24 .py files)",
+        "source_file": "doi_minting",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:models",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:backend",
+        "roles": [
+          "API/Views",
+          "Data Models"
+        ],
+        "name": "models",
+        "responsibility": "Python module (API/Views, Data Models; 11 .py files)",
+        "source_file": "models",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:portal",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:backend",
+        "roles": [
+          "API/Views",
+          "Data Models",
+          "Async Tasks"
+        ],
+        "name": "portal",
+        "responsibility": "Python module (API/Views, Data Models, Async Tasks; 11 .py files)",
+        "source_file": "portal",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:projects",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:backend",
+        "roles": [
+          "API/Views",
+          "Data Models",
+          "Async Tasks"
+        ],
+        "name": "projects",
+        "responsibility": "Python module (API/Views, Data Models, Async Tasks; 29 .py files)",
+        "source_file": "projects",
+        "choice_tag": null
+      },
+      {
+        "id": "l3:studio",
+        "level": "L3",
+        "kind": "Service",
+        "parent_id": "l2:backend",
+        "roles": [
+          "API/Views"
+        ],
+        "name": "studio",
+        "responsibility": "Python module (API/Views; 21 .py files)",
+        "source_file": "studio",
+        "choice_tag": null
+      }
+    ],
+    "edges": [
+      {
+        "src": "l2:stackn-profiling",
+        "dst": "l2:stackn-base",
+        "level": "L2",
+        "pattern": "sync",
+        "protocol": "compose-depends_on",
+        "source_file": "docker-compose.yaml",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l2:studio",
+        "dst": "l2:db",
+        "level": "L2",
+        "pattern": "rw",
+        "protocol": "compose-depends_on",
+        "source_file": "docker-compose.yaml",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l2:celery-worker",
+        "dst": "l2:db",
+        "level": "L2",
+        "pattern": "rw",
+        "protocol": "compose-depends_on",
+        "source_file": "docker-compose.yaml",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l2:celery-worker",
+        "dst": "l2:studio",
+        "level": "L2",
+        "pattern": "sync",
+        "protocol": "compose-depends_on",
+        "source_file": "docker-compose.yaml",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l2:celery-worker",
+        "dst": "l2:rabbit",
+        "level": "L2",
+        "pattern": "async",
+        "protocol": "compose-depends_on",
+        "source_file": "docker-compose.yaml",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l2:celery-worker",
+        "dst": "l2:redis",
+        "level": "L2",
+        "pattern": "async",
+        "protocol": "compose-depends_on",
+        "source_file": "docker-compose.yaml",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l2:celery-beat",
+        "dst": "l2:db",
+        "level": "L2",
+        "pattern": "rw",
+        "protocol": "compose-depends_on",
+        "source_file": "docker-compose.yaml",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l2:celery-beat",
+        "dst": "l2:studio",
+        "level": "L2",
+        "pattern": "sync",
+        "protocol": "compose-depends_on",
+        "source_file": "docker-compose.yaml",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l2:celery-beat",
+        "dst": "l2:rabbit",
+        "level": "L2",
+        "pattern": "async",
+        "protocol": "compose-depends_on",
+        "source_file": "docker-compose.yaml",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l2:celery-beat",
+        "dst": "l2:redis",
+        "level": "L2",
+        "pattern": "async",
+        "protocol": "compose-depends_on",
+        "source_file": "docker-compose.yaml",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l2:event-listener",
+        "dst": "l2:studio",
+        "level": "L2",
+        "pattern": "sync",
+        "protocol": "compose-depends_on",
+        "source_file": "docker-compose.yaml",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l2:backend",
+        "dst": "l2:db",
+        "level": "L2",
+        "pattern": "rw",
+        "protocol": "settings-databases",
+        "source_file": "studio/settings.py",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l2:backend",
+        "dst": "l2:redis",
+        "level": "L2",
+        "pattern": "async",
+        "protocol": "settings-celery-broker",
+        "source_file": "studio/settings.py",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l2:celery-worker",
+        "dst": "l2:db",
+        "level": "L2",
+        "pattern": "rw",
+        "protocol": "settings-databases",
+        "source_file": "studio/settings.py",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l2:celery-worker",
+        "dst": "l2:redis",
+        "level": "L2",
+        "pattern": "async",
+        "protocol": "settings-celery-broker",
+        "source_file": "studio/settings.py",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:api",
+        "dst": "l3:apps",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-signal",
+        "import_count": 5,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:api",
+        "dst": "l3:common",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:api",
+        "dst": "l3:doi-minting",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:api",
+        "dst": "l3:models",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 3,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:api",
+        "dst": "l3:portal",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:api",
+        "dst": "l3:projects",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-signal",
+        "import_count": 3,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:api",
+        "dst": "l3:studio",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 7,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:apps",
+        "dst": "l3:api",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:apps",
+        "dst": "l3:common",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-import",
+        "import_count": 5,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:apps",
+        "dst": "l3:doi-minting",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 4,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:apps",
+        "dst": "l3:models",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-import",
+        "import_count": 7,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:apps",
+        "dst": "l3:portal",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:apps",
+        "dst": "l3:projects",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 14,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:apps",
+        "dst": "l3:studio",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-import",
+        "import_count": 15,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:common",
+        "dst": "l3:apps",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 7,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:common",
+        "dst": "l3:models",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-import",
+        "import_count": 8,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:common",
+        "dst": "l3:projects",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-signal",
+        "import_count": 5,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:common",
+        "dst": "l3:studio",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-import",
+        "import_count": 7,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:doi-minting",
+        "dst": "l3:apps",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:doi-minting",
+        "dst": "l3:models",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:doi-minting",
+        "dst": "l3:studio",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:models",
+        "dst": "l3:apps",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 3,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:models",
+        "dst": "l3:studio",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 3,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:portal",
+        "dst": "l3:apps",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:portal",
+        "dst": "l3:common",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-signal",
+        "import_count": 3,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:portal",
+        "dst": "l3:models",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-import",
+        "import_count": 3,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:portal",
+        "dst": "l3:projects",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 1,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:portal",
+        "dst": "l3:studio",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:projects",
+        "dst": "l3:apps",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-import",
+        "import_count": 5,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:projects",
+        "dst": "l3:common",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-signal",
+        "import_count": 3,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:projects",
+        "dst": "l3:models",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-import",
+        "import_count": 4,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:projects",
+        "dst": "l3:studio",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:studio",
+        "dst": "l3:apps",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 3,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:studio",
+        "dst": "l3:common",
+        "level": "L3",
+        "pattern": "async",
+        "protocol": "celery-task-import",
+        "import_count": 4,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:studio",
+        "dst": "l3:models",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      },
+      {
+        "src": "l3:studio",
+        "dst": "l3:projects",
+        "level": "L3",
+        "pattern": "sync",
+        "protocol": "python-import",
+        "import_count": 2,
+        "source_file": "ast-static-analysis",
+        "decision_ids": [],
+        "choice_tag": null
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "ADR-001",
+      "source_file": "docs/adr/0001-separate-invenio-client-from-metadata-prep.md",
+      "title": "ADR-0001: Separate Invenio API client from Serve metadata preparation",
+      "status": "Accepted",
+      "is_negative_test_candidate": false,
+      "date_in_doc": null,
+      "date_source": "git",
+      "git_created_date": "2026-03-19",
+      "git_last_modified_date": "2026-03-19",
+      "kruchten_class": null,
+      "epitome": "This ADR **retroactively documents** an already-made decision to separate Invenio-related code into two distinct layers with explicit boundaries:",
+      "rationale": "Serve integrates with InvenioRDM for creating/versioning records and reserving/minting DOIs for application instances.\n\nAs of the date this ADR was written, the Invenio-related code lives in two \u201ckinds\u201d of places:\n\n- **Pure Invenio API communication (client)**: `doi_minting/clients/invenio_client/`\n  - Example: `doi_minting/clients/invenio_client/invenio_client.py`\n  - Characteristics:\n    - Focused on HTTP/session/TLS, endpoint paths, request/response handling.\n    - Should not know about Serve\u2019s Django models, registry, waffle switches, or other Serve-specific structures.\n    - This code is ",
+      "consequences_or_risk": "- **Positive**:\n  - The Invenio client remains stable, reusable, and easy to review.\n  - Serve-specific metadata logic has a dedicated home and can evolve independently.\n  - Cleaner mental model: \u201cprep produces payloads + decisions; client executes HTTP.\u201d\n\n- **Negative / costs**:\n  - A migration period where call sites need updating.\n  - Some functions may need new interfaces (e.g., passing `app_instance` vs passing \u201cprepared record request\u201d objects).",
+      "consequences_positive": null,
+      "consequences_negative": null,
+      "alternatives_raw": "- **Pros**:\n  - Clear, enforceable boundaries (client vs Serve prep).\n  - Easier unit testing (client tests stay pure; prep can be tested with Django fixtures).\n  - Enables reuse of `invenio_client` in other contexts without Serve dependencies.\n  - Reduces pressure to cram \u201cmapping logic\u201d into the client.\n- **Cons**:\n  - Requires a refactor/move of code and imports.\n  - Requires deciding API boundaries and naming.\n\n- **Pros**:\n  - Lowest churn.\n- **Cons**:\n  - Continues conflating \u201cDOI product integration\u201d with \u201cInvenio HTTP client.\u201d\n  - Increases coupling; makes it harder to keep the client S",
+      "rejection_reason": null,
+      "relations": [],
+      "raw_sections": [
+        "preamble",
+        "Context",
+        "Decision",
+        "Implementation status (as of 2026-03-03)",
+        "Options considered",
+        "Option A (chosen): Keep `invenio_client` and create `app_metadata_prep`",
+        "Option B: Keep everything under `doi_minting/`",
+        "Option C: Move `invenio_client` out to its own repository/package",
+        "Consequences",
+        "Implementation sketch (non-binding)",
+        "Notes / scope boundaries"
+      ],
+      "choice_tag": null
+    }
+  ],
+  "drivers": [],
+  "traceability": []
+}
